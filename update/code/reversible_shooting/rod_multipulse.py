@@ -67,4 +67,4 @@ for T, a in cands:
         print("   ZERO: eps=%.6f T=%.4f a=%.4f res=%.1e  %d-pulse homoclinic orbit of the straight rod"
               % (s.x[2], s.x[0], s.x[1], res, n2), flush=True)
     branches.append(dict(n=n, br=br, zeros=zeros))
-json.dump(branches, open("data/comp2_eps%g.json" % e0, "w"))
+json.dump(branches, open("../data/comp2_eps%g.json" % e0, "w"))

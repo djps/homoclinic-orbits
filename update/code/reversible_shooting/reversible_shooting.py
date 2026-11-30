@@ -1,4 +1,5 @@
-"""Reversible shooting for homoclinic orbits of the conducting rod (body variables).
+"""
+Reversible shooting for homoclinic orbits of the conducting rod (body variables).
 
 State y = (m, n, B) in R^9, Lie--Poisson flow y' = X_H(y) of the twisted-top bracket.
 Perturbation: isotropic extensibility/shear, H = H0 + (iJ(n1^2+n2^2) + iKa n3^2)/2.
@@ -20,7 +21,6 @@ from scipy.optimize import least_squares, root
 
 K, K3 = 1.0, 0.75
 E3 = np.array([0.0, 0.0, 1.0])
-
 
 class Rod:
     def __init__(self, eps=0.0, iJ=None, iKa=None, K=K, K3=K3):
@@ -83,7 +83,8 @@ def relative_equilibrium(rod, y0):
     """Continue a helix y0 to the perturbed rod at fixed Casimirs and m3."""
     C0, m30 = casimirs(y0), y0[2]
     # initial rate: solve X_H(y0) = c X_m3(y0) in least squares
-    X = Xm3(y0); c0 = rod.rhs(0, y0)@X/(X@X)
+    X = Xm3(y0)
+    c0 = rod.rhs(0, y0)@X/(X@X)
     def res(z):
         y, c = z[:9], z[9]
         return np.concatenate([rod.rhs(0, y) - c*Xm3(y), casimirs(y) - C0, [y[2] - m30, y[1]]])
@@ -110,7 +111,7 @@ class Shooter:
         self.rod, self.yh, self.c, self.d0 = rod, yh, c, d0
         self.lam, self.v = unstable_direction(rod, yh, c)
         if phase_ref is not None:
-            self.v = self.v*abs(self.v[phase_ref])/self.v[phase_ref]
+            self.v = self.v * abs(self.v[phase_ref]) / self.v[phase_ref]
 
     def start(self, delta):
         return self.yh + self.d0*(np.exp(1j*delta)*self.v).real
@@ -138,7 +139,8 @@ class Shooter:
         out = []
         for d in deltas:
             sol = self.rod.flow(self.start(d), Tmax, dense_output=True)
-            ts = np.linspace(0, Tmax, nT); Y = sol.sol(ts).T
+            ts = np.linspace(0, Tmax, nT)
+            Y = sol.sol(ts).T
             far = np.array([orbit_distance(y, self.yh) for y in Y]) > excursion
             sg = np.array([self.sigma(y) for y in Y])
             for i in range(1, nT - 1):
@@ -173,9 +175,11 @@ def transversality(S, z, h=1e-6):
     tangent along the orbit; positive means a transversal homoclinic orbit."""
     d, T, a = z
     yT = lambda dd: S.rod.flow(S.start(dd), T).y[:, -1]
-    p = yT(d); td = (yT(d + h) - yT(d - h))/(2*h)
+    p = yT(d)
+    td = (yT(d + h) - yT(d - h))/(2*h)
     G = jac(lambda y: np.r_[casimirs(y), S.rod.H(y), y[2]], p)
-    Q, _ = np.linalg.qr(G.T); P = np.eye(9) - Q@Q.T
+    Q, _ = np.linalg.qr(G.T)
+    P = np.eye(9) - Q@Q.T
     cols = [S.rod.rhs(0, p), Xm3(p), td, reflect(a)@td]
     M = np.column_stack([P@v/np.linalg.norm(P@v) for v in cols])
     return np.linalg.svd(M, compute_uv=False)

@@ -22,9 +22,9 @@ def shooter(e, y=y0, rel=True):
 import os
 DATA = "helix_homoclinic_data.npz"
 if os.path.exists(DATA):
-    d = np.load(DATA, allow_pickle=True); 
-    prof = d["prof"].item(); 
-    tr = d["tr"]; 
+    d = np.load(DATA, allow_pickle=True);
+    prof = d["prof"].item();
+    tr = d["tr"];
     miss = d["miss"]
 else:
     # (a) one-, three- and seven-pulse orbits at eps = 0.05
@@ -33,17 +33,17 @@ else:
               "7-pulse": [1.31604, 44.8861, 2.5906]}
     prof = {}
     for k, z in orbits.items():
-        z, r, sv = S.solve(z); 
-        prof[k] = R.pulses(S, z); 
+        z, r, sv = S.solve(z);
+        prof[k] = R.pulses(S, z);
         print(k, z, "res %.1e" % r)
     # (b) transversality of the primary orbit and miss of the straight rod
-    z = [0.720812, 19.390171, -1.156548]; 
+    z = [0.720812, 19.390171, -1.156548];
     tr = []
     for e in EPS:
         s = shooter(e);
-        z, r, sv = s.solve(z); 
+        z, r, sv = s.solve(z);
         tr.append(R.transversality(s, z)[-1])
-    rod0 = np.array([0, 0, 1, 0, 0, 1, 0, 0, 0.3]); 
+    rod0 = np.array([0, 0, 1, 0, 0, 1, 0, 0, 0.3]);
     miss = []
     for e in EPS:
         s = shooter(e, rod0, rel=False)
@@ -51,9 +51,9 @@ else:
         x, a3 = R.thesis_two_condition(s, *g[0][1:])
         assert max(abs(a3[:2])) < 1e-9 and x[1] > 5, (e, x, a3)
         z3, mn = R.straight_rod_miss(s, [x[0], x[1], g[0][3]])
-        miss.append(mn); 
+        miss.append(mn);
         print(e, "two-condition third %.2e, least-squares min %.2e" % (abs(a3[2]), mn))
-    print("transversality", np.round(tr, 5)); 
+    print("transversality", np.round(tr, 5));
     print("rod third condition", miss)
 
 
@@ -66,12 +66,12 @@ ax[0].set(xlabel=r"$s$", ylabel="distance from the helix orbit", yscale="log", y
 ax[0].legend(frameon=False, fontsize=8, loc="lower center")
 ax[0].set_title(r"(a) reversible homoclinic orbits to a small helix, $\varepsilon=0.05$", fontsize=9.5, loc="left")
 ax[1].plot(EPS, tr, "o-", color=COL[0], lw=1.6, label=r"helix: $\sigma_{\min}$ (transversality)")
-br = np.array(json.load(open("data/comp2_eps0.1.json"))[0]["br"])   # primary rod branch
+br = np.array(json.load(open("../data/comp2_eps0.1.json"))[0]["br"])   # primary rod branch
 ax[1].plot(br[:, 0], abs(br[:, 3]), "-", color=COL[1], lw=1.6, label=r"straight rod: splitting $|g|$")
 ax[1].set(xlabel=r"$\varepsilon$", ylabel="magnitude")
 ax[1].legend(frameon=False, fontsize=8, loc="upper left")
 ax[1].set_title(r"(b) against $\varepsilon$", fontsize=9.5, loc="left")
 for a in ax:
     for s_ in ("top", "right"): a.spines[s_].set_visible(False)
-fig.tight_layout(); 
+fig.tight_layout();
 fig.savefig("../img/helix-homoclinic.pdf")

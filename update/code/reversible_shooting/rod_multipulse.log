@@ -1,0 +1,10 @@
+eps0 0.1 candidates 7
+branch: 2-pulse, T(eps0)=20.416, tracked to eps=0.0040, g from 1.96e-02 to 7.71e-04, sign changes 0
+branch: 4-pulse, T(eps0)=29.415, tracked to eps=0.0040, g from 1.41e-02 to -4.48e-04, sign changes 1
+   ZERO: eps=0.016927 T=32.5502 a=-1.6489 res=1.7e-12  3-pulse homoclinic orbit of the straight rod
+branch: 6-pulse, T(eps0)=40.179, tracked to eps=0.0040, g from 9.95e-04 to -1.00e-03, sign changes 1
+   ZERO: eps=0.094114 T=40.2369 a=3.0261 res=3.5e-13  5-pulse homoclinic orbit of the straight rod
+branch: 8-pulse, T(eps0)=50.713, tracked to eps=0.0191, g from 1.20e-02 to 3.98e-03, sign changes 0
+branch: 10-pulse, T(eps0)=59.792, tracked to eps=0.0191, g from 1.85e-02 to 4.89e-04, sign changes 0
+branch: 13-pulse, T(eps0)=76.909, tracked to eps=0.1000, g from 2.11e-02 to 2.11e-02, sign changes 0
+branch: 14-pulse, T(eps0)=85.808, tracked to eps=0.1000, g from 1.63e-02 to 1.63e-02, sign changes 0

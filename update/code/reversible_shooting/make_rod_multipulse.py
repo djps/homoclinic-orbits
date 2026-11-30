@@ -6,7 +6,7 @@ Multi-pulse homoclinic orbits and the straight rod, (m, lambda) = (1, 0.3), nu =
 (b) fold amplitude a* and the straight rod's splitting g, against eps;
 (c) the curve of 3-pulse homoclinic orbits of the straight rod in the (lambda, eps) plane;
 (d) centreline of the 3-pulse rod orbit at (lambda, eps) = (0.3, 0.016927).
-Reads data/*.json (helix_amplitude.py, rod_multipulse.py, rod_multipulse_curve.py).
+Reads ../data/*.json (helix_amplitude.py, rod_multipulse.py, rod_multipulse_curve.py).
 Output: ../img/rod-multipulse.pdf and .png
 """
 
@@ -25,7 +25,7 @@ fig = plt.figure(figsize=(12, 8.2))
 ax = fig.add_subplot(2, 2, 1)
 astar = []
 for e, c in COL.items():
-    d = json.load(open("data/comp1_eps%g.json" % e))
+    d = json.load(open("../data/comp1_eps%g.json" % e))
     for k, ls in (("A", "-"), ("B", "--")):
         r = np.array(d[k])
         ax.plot(r[:, 1], r[:, -1], ls, color=c, lw=1.5,
@@ -38,7 +38,7 @@ ax.set_title("(a) primary helix orbits A (solid), B (dashed): fold", fontsize=9.
 
 # (b) fold amplitude and rod splitting
 ax = fig.add_subplot(2, 2, 2)
-br = np.array(json.load(open("data/comp2_eps0.1.json"))[0]["br"])
+br = np.array(json.load(open("../data/comp2_eps0.1.json"))[0]["br"])
 astar = np.array(astar)
 ax.loglog(br[:, 0], abs(br[:, 3]), color="#6a4ce2", lw=1.8, label=r"rod splitting $|g|$ (primary)")
 ax.loglog(astar[:, 0], astar[:, 1], "o", color="#ec4647", ms=6, label=r"fold amplitude $a^*$")
@@ -53,7 +53,7 @@ ax.set_title(r"(b) $a^*\approx2.2\,|g|$: helix orbits exist down to the rod's sp
 
 # (c) codimension-one curve of 3-pulse rod orbits
 ax = fig.add_subplot(2, 2, 3)
-cv = np.array(sorted(json.load(open("data/curve3.json"))))
+cv = np.array(sorted(json.load(open("../data/curve3.json"))))
 ax.plot(cv[:, 0], cv[:, 3], "-", color="#257de0", lw=1.8, label="3-pulse rod orbits")
 ax.plot([0.3], [0.094114], "s", color="#f47230", ms=6, label=r"5-pulse rod orbit ($\bar\lambda=0.3$)")
 ax.plot([0.3], [0.016927], "o", color="#257de0", ms=6)
@@ -104,8 +104,9 @@ ax.tick_params(labelsize=7, pad=0)
 ax.set_xlabel(r"$z$")
 ax.set_ylabel(r"$x$")
 ax.set_zlabel(r"$y$")
-for p in (ax.xaxis, ax.yaxis, ax.zaxis): p.pane.fill = False
-p.pane.set_edgecolor("none")
+for p in (ax.xaxis, ax.yaxis, ax.zaxis):
+    p.pane.fill = False
+    p.pane.set_edgecolor("none")
 ax.grid(False)
 ax.set_title(r"(d) 3-pulse rod orbit, $\bar\lambda=0.3$, $\varepsilon=%.5f$, $T=%.2f$" % (e, T), fontsize=9.5, y=0.95)
 for a_ in fig.axes[:3]:
