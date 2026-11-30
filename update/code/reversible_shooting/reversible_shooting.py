@@ -28,6 +28,15 @@ class Rod:
         self.iJ = 2*eps if iJ is None else iJ
         self.iKa = eps if iKa is None else iKa
 
+    @classmethod
+    def thesis(cls, eps):
+        """Perturbation of the thesis / Fortran `shooting/` code (xepsilon, gamma = sigma = 0).
+        This is isotropic compliance 1/J = 1/K_a = eps, which leaves the moment equation
+        unperturbed. It matches USRFUN_N to rounding error under the map
+        n = x(1:3), m = M x(4:6), B = M lambda (-d2, d1, d3), s = s_F / M
+        (see test_reversible_shooting.py)."""
+        return cls(iJ=eps, iKa=eps)
+
     def rhs(self, s, y):
         m, n, B = y[:3], y[3:6], y[6:]
         u = np.array([m[0]/self.K, m[1]/self.K, m[2]/self.K3])
@@ -204,3 +213,15 @@ def pulses(S, z, n=8000, order=40):
     sol = S.rod.flow(S.start(z[0]), 2*z[1], dense_output=True)
     ts = np.linspace(0, 2*z[1], n)
     return ts, np.array([orbit_distance(sol.sol(t), S.yh) for t in ts])
+
+
+def count_pulses(S, z, prominence=0.5, n=8000):
+    """Number of excursions (peaks of the distance from the helix orbit) over [0, 2T]."""
+    from scipy.signal import find_peaks
+    t, D = pulses(S, z, n)
+    return len(find_peaks(D, prominence=prominence)[0])
+
+
+def return_distance(S, z):
+    """Distance from y(2T) to the helix's twist orbit."""
+    return orbit_distance(S.rod.flow(S.start(z[0]), 2*z[1]).y[:, -1], S.yh)

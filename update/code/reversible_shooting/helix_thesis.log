@@ -1,0 +1,224 @@
+773 candidates, scan 51s
+222 distinct orbits, 3075s total -> /home/djps/homoclinic-orbits/update/code/reversible_shooting/../data/helix_thesis.json
+w1=0.05  eps=0.0001 pulses=1  T= 33.0334  delta=3.96469 a=+0.49978  sigma_min=8.08e-05  ret=6.2e-07  res=1e-11
+w1=0.05  eps=0.0001 pulses=1  T= 33.0335  delta=0.82553 a=+0.49728  sigma_min=8.57e-05  ret=6.2e-07  res=6e-11
+w1=0.05  eps=0.0001 pulses=3  T= 64.3786  delta=2.77683 a=-0.54952  sigma_min=8.31e-05  ret=2.9e-07  res=1e-10
+w1=0.05  eps=0.0001 pulses=3  T= 64.4073  delta=5.89818 a=-0.58566  sigma_min=2.34e-04  ret=2.9e-07  res=1e-10
+w1=0.05  eps=0.0001 pulses=3  T= 66.5318  delta=1.18755 a=-0.01165  sigma_min=5.88e-05  ret=6.8e-07  res=2e-10
+w1=0.05  eps=0.0001 pulses=3  T= 66.5662  delta=4.29873 a=-0.04854  sigma_min=2.37e-04  ret=6.2e-07  res=2e-10
+w1=0.05  eps=0.0001 pulses=3  T= 67.3282  delta=3.73302 a=-0.96644  sigma_min=6.26e-04  ret=5.8e-07  res=1e-10
+w1=0.05  eps=0.0001 pulses=3  T= 67.3485  delta=0.58093 a=-0.99570  sigma_min=3.79e-04  ret=6.1e-07  res=5e-10
+w1=0.05  eps=0.0001 pulses=5  T= 94.6389  delta=5.53241 a=-0.28928  sigma_min=4.13e-04  ret=2.9e-07  res=3e-10
+w1=0.05  eps=0.0001 pulses=5  T= 95.8141  delta=4.66141 a=+1.43496  sigma_min=2.67e-04  ret=6.0e-07  res=6e-10
+w1=0.05  eps=0.0001 pulses=5  T= 97.2558  delta=3.59295 a=-0.30299  sigma_min=9.73e-05  ret=6.3e-07  res=3e-10
+w1=0.05  eps=0.0001 pulses=5  T= 98.0566  delta=6.14621 a=-1.27485  sigma_min=2.78e-04  ret=4.3e-07  res=3e-10
+w1=0.05  eps=0.0001 pulses=5  T= 99.6284  delta=1.84529 a=-0.03401  sigma_min=1.40e-04  ret=5.4e-07  res=7e-10
+w1=0.05  eps=0.0001 pulses=5  T=100.4534  delta=1.23662 a=-1.03193  sigma_min=3.11e-04  ret=6.5e-07  res=8e-10
+w1=0.05  eps=0.0001 pulses=5  T=100.5675  delta=4.28624 a=-1.16250  sigma_min=2.08e-04  ret=8.7e-07  res=4e-10
+w1=0.05  eps=0.0001 pulses=5  T=101.4379  delta=0.50132 a=+0.92759  sigma_min=4.44e-04  ret=1.7e-06  res=3e-10
+w1=0.05  eps=0.0001 pulses=7  T=124.5336  delta=5.41631 a=+0.41337  sigma_min=9.22e-04  ret=2.8e-07  res=5e-10
+w1=0.05  eps=0.0001 pulses=7  T=125.3798  delta=4.78904 a=-0.60707  sigma_min=3.63e-04  ret=4.6e-07  res=3e-10
+w1=0.05  eps=0.0001 pulses=7  T=133.4704  delta=1.95016 a=-0.95530  sigma_min=2.30e-04  ret=4.0e-07  res=1e-09
+w1=0.05  eps=0.0001 pulses=7  T=133.6568  delta=1.81546 a=-1.18341  sigma_min=2.08e-04  ret=3.2e-07  res=9e-10
+w1=0.05  eps=0.0001 pulses=7  T=134.4345  delta=1.24175 a=+1.01748  sigma_min=1.53e-04  ret=9.2e-07  res=1e-09
+w1=0.05  eps=0.0001 pulses=7  T=134.6324  delta=1.09195 a=+0.78185  sigma_min=1.16e-04  ret=8.3e-07  res=1e-09
+w1=0.05  eps=0.001  pulses=1  T= 33.0221  delta=3.95860 a=+0.52964  sigma_min=8.07e-04  ret=6.1e-07  res=4e-11
+w1=0.05  eps=0.001  pulses=1  T= 33.0223  delta=0.84127 a=+0.50468  sigma_min=8.55e-04  ret=6.2e-07  res=8e-12
+w1=0.05  eps=0.001  pulses=3  T= 59.7397  delta=3.03121 a=-1.19323  sigma_min=3.13e-03  ret=3.3e-07  res=1e-11
+w1=0.05  eps=0.001  pulses=3  T= 59.7679  delta=6.17571 a=-1.25485  sigma_min=9.78e-04  ret=3.4e-07  res=4e-11
+w1=0.05  eps=0.001  pulses=3  T= 62.4080  delta=4.18669 a=-1.26347  sigma_min=1.30e-03  ret=7.4e-07  res=5e-11
+w1=0.05  eps=0.001  pulses=3  T= 62.4230  delta=1.08325 a=-1.33008  sigma_min=2.52e-03  ret=8.5e-07  res=9e-11
+w1=0.05  eps=0.001  pulses=3  T= 62.9861  delta=3.78482 a=+1.15505  sigma_min=3.70e-03  ret=7.2e-07  res=1e-10
+w1=0.05  eps=0.001  pulses=3  T= 63.0269  delta=0.65970 a=+1.05798  sigma_min=3.74e-03  ret=5.4e-07  res=5e-11
+w1=0.05  eps=0.001  pulses=3  T= 66.9612  delta=3.98562 a=-0.50335  sigma_min=3.25e-03  ret=5.8e-06  res=9e-10
+w1=0.05  eps=0.001  pulses=3  T= 66.9930  delta=0.86967 a=-0.59114  sigma_min=3.01e-03  ret=9.2e-06  res=9e-10
+w1=0.05  eps=0.001  pulses=5  T= 85.4112  delta=2.87291 a=+1.49458  sigma_min=3.93e-03  ret=3.3e-07  res=4e-11
+w1=0.05  eps=0.001  pulses=4  T= 86.0569  delta=3.96172 a=-0.40985  sigma_min=1.57e-02  ret=1.8e-03  res=3e-11
+w1=0.05  eps=0.001  pulses=5  T= 87.6560  delta=1.24809 a=-1.25353  sigma_min=2.83e-03  ret=7.7e-07  res=8e-11
+w1=0.05  eps=0.001  pulses=5  T= 88.6170  delta=0.56797 a=+0.69089  sigma_min=1.34e-03  ret=6.6e-07  res=9e-11
+w1=0.05  eps=0.001  pulses=5  T= 88.7177  delta=3.57871 a=+0.62825  sigma_min=3.91e-03  ret=6.4e-07  res=4e-11
+w1=0.05  eps=0.001  pulses=5  T= 88.8886  delta=3.44070 a=+0.43419  sigma_min=2.55e-04  ret=5.8e-07  res=4e-11
+w1=0.05  eps=0.001  pulses=5  T= 89.2214  delta=3.21268 a=+0.01615  sigma_min=2.81e-03  ret=5.4e-07  res=5e-11
+w1=0.05  eps=0.001  pulses=5  T= 90.4413  delta=5.44812 a=-1.45778  sigma_min=1.73e-03  ret=3.2e-07  res=2e-11
+w1=0.05  eps=0.001  pulses=5  T= 91.0395  delta=5.02679 a=+0.94096  sigma_min=3.73e-03  ret=9.2e-07  res=1e-10
+w1=0.05  eps=0.001  pulses=5  T= 91.9950  delta=4.29472 a=-0.18610  sigma_min=2.45e-03  ret=2.3e-06  res=2e-10
+w1=0.05  eps=0.001  pulses=5  T= 92.0916  delta=4.19413 a=-0.27391  sigma_min=2.68e-03  ret=1.9e-06  res=4e-10
+w1=0.05  eps=0.001  pulses=5  T= 92.3958  delta=4.00704 a=-0.68041  sigma_min=1.38e-03  ret=1.6e-06  res=2e-10
+w1=0.05  eps=0.001  pulses=5  T= 92.7005  delta=0.69889 a=-1.10531  sigma_min=3.16e-03  ret=2.5e-06  res=6e-10
+w1=0.05  eps=0.001  pulses=5  T= 96.4501  delta=1.04593 a=+0.67155  sigma_min=3.45e-03  ret=1.9e-05  res=7e-10
+w1=0.05  eps=0.001  pulses=5  T= 96.7463  delta=0.87381 a=+0.26574  sigma_min=3.45e-03  ret=3.1e-04  res=5e-10
+w1=0.05  eps=0.001  pulses=7  T=110.8974  delta=2.84824 a=+1.26811  sigma_min=3.40e-03  ret=4.3e-07  res=4e-11
+w1=0.05  eps=0.001  pulses=7  T=113.0683  delta=1.27853 a=-1.39119  sigma_min=2.99e-03  ret=4.2e-07  res=2e-10
+w1=0.05  eps=0.001  pulses=7  T=114.3791  delta=0.36028 a=+0.10435  sigma_min=3.82e-03  ret=7.0e-07  res=4e-11
+w1=0.05  eps=0.001  pulses=7  T=114.7870  delta=0.04775 a=-0.37678  sigma_min=3.21e-03  ret=5.4e-07  res=7e-11
+w1=0.05  eps=0.001  pulses=7  T=114.9806  delta=2.99174 a=-0.54631  sigma_min=2.40e-03  ret=1.8e-06  res=2e-10
+w1=0.05  eps=0.001  pulses=7  T=115.2253  delta=5.97089 a=-0.86726  sigma_min=3.97e-03  ret=4.2e-07  res=6e-11
+w1=0.05  eps=0.001  pulses=7  T=115.5287  delta=5.73213 a=-1.21838  sigma_min=1.81e-03  ret=3.3e-07  res=5e-11
+w1=0.05  eps=0.001  pulses=7  T=116.7266  delta=4.85423 a=+0.46674  sigma_min=3.06e-03  ret=7.1e-07  res=1e-10
+w1=0.05  eps=0.001  pulses=7  T=117.3446  delta=4.37726 a=-0.25821  sigma_min=1.79e-03  ret=7.3e-07  res=1e-10
+w1=0.05  eps=0.001  pulses=7  T=118.7917  delta=3.31880 a=+1.12511  sigma_min=1.36e-03  ret=2.3e-06  res=4e-10
+w1=0.05  eps=0.001  pulses=7  T=120.1600  delta=5.42959 a=-0.51071  sigma_min=2.52e-03  ret=1.6e-06  res=2e-10
+w1=0.05  eps=0.001  pulses=7  T=120.7479  delta=5.04180 a=-1.26613  sigma_min=3.16e-03  ret=2.7e-06  res=4e-10
+w1=0.05  eps=0.001  pulses=7  T=122.4303  delta=0.69815 a=-0.19669  sigma_min=2.53e-03  ret=4.7e-05  res=5e-10
+w1=0.05  eps=0.001  pulses=7  T=124.7321  delta=5.23877 a=+0.20334  sigma_min=3.22e-03  ret=1.8e-04  res=1e-09
+w1=0.05  eps=0.001  pulses=9  T=132.5696  delta=2.59108 a=-0.71824  sigma_min=1.86e-03  ret=3.8e-07  res=8e-12
+w1=0.05  eps=0.001  pulses=9  T=134.0948  delta=1.49608 a=+0.54661  sigma_min=8.75e-04  ret=5.4e-07  res=1e-10
+w1=0.05  eps=0.001  pulses=9  T=136.3537  delta=2.84478 a=+1.07858  sigma_min=3.22e-03  ret=6.0e-06  res=4e-10
+w1=0.05  eps=0.001  pulses=9  T=139.9729  delta=0.26603 a=-0.26779  sigma_min=1.31e-03  ret=7.7e-07  res=1e-10
+w1=0.05  eps=0.001  pulses=9  T=140.1190  delta=0.15325 a=-0.43923  sigma_min=3.98e-04  ret=7.5e-07  res=1e-10
+w1=0.05  eps=0.001  pulses=9  T=143.8319  delta=3.67346 a=+1.38075  sigma_min=3.10e-03  ret=8.2e-07  res=1e-10
+w1=0.05  eps=0.001  pulses=9  T=143.8910  delta=0.50645 a=+1.29147  sigma_min=3.38e-03  ret=8.6e-07  res=1e-10
+w1=0.05  eps=0.001  pulses=8  T=144.1868  delta=5.01950 a=-0.20737  sigma_min=2.30e-03  ret=8.9e-02  res=3e-10
+w1=0.05  eps=0.001  pulses=9  T=144.5764  delta=6.28121 a=+0.46520  sigma_min=3.24e-03  ret=1.4e-06  res=3e-10
+w1=0.05  eps=0.001  pulses=9  T=145.4180  delta=5.58856 a=-0.47903  sigma_min=1.11e-03  ret=3.1e-07  res=1e-10
+w1=0.05  eps=0.001  pulses=9  T=146.1839  delta=5.05728 a=-1.43562  sigma_min=3.14e-03  ret=9.8e-06  res=9e-10
+w1=0.05  eps=0.001  pulses=9  T=146.6480  delta=4.67188 a=+1.18394  sigma_min=2.02e-03  ret=3.8e-07  res=2e-10
+w1=0.05  eps=0.001  pulses=9  T=146.8627  delta=4.50436 a=+0.93396  sigma_min=3.53e-03  ret=9.0e-07  res=2e-10
+w1=0.05  eps=0.001  pulses=9  T=147.5677  delta=4.01457 a=+0.05068  sigma_min=3.14e-03  ret=4.1e-05  res=7e-10
+w1=0.05  eps=0.001  pulses=9  T=149.9106  delta=5.41597 a=+0.36991  sigma_min=2.83e-03  ret=2.2e-05  res=4e-10
+w1=0.05  eps=0.01   pulses=1  T= 32.9097  delta=3.89777 a=+0.82580  sigma_min=7.96e-03  ret=5.9e-07  res=5e-12
+w1=0.05  eps=0.01   pulses=1  T= 32.9123  delta=0.99677 a=+0.57823  sigma_min=8.43e-03  ret=6.6e-07  res=3e-12
+w1=0.05  eps=0.01   pulses=2  T= 47.5352  delta=3.92162 a=+0.14719  sigma_min=1.48e-02  ret=5.2e-07  res=3e-13
+w1=0.05  eps=0.01   pulses=3  T= 55.1722  delta=3.17082 a=+1.28828  sigma_min=4.23e-03  ret=4.0e-07  res=3e-11
+w1=0.05  eps=0.01   pulses=3  T= 55.2004  delta=0.30057 a=+0.93563  sigma_min=4.99e-03  ret=4.9e-07  res=4e-12
+w1=0.05  eps=0.01   pulses=3  T= 58.0855  delta=4.05875 a=+0.99890  sigma_min=3.32e-03  ret=1.1e-06  res=2e-11
+w1=0.05  eps=0.01   pulses=3  T= 58.1860  delta=3.74206 a=+1.12862  sigma_min=3.38e-03  ret=7.1e-07  res=4e-11
+w1=0.05  eps=0.01   pulses=3  T= 58.4534  delta=1.14325 a=+0.05954  sigma_min=3.10e-03  ret=1.2e-06  res=3e-11
+w1=0.05  eps=0.01   pulses=3  T= 58.4914  delta=0.85478 a=+0.27005  sigma_min=3.58e-03  ret=4.4e-07  res=2e-11
+w1=0.05  eps=0.01   pulses=3  T= 62.5266  delta=1.01826 a=-1.46061  sigma_min=3.17e-03  ret=2.2e-05  res=2e-10
+w1=0.05  eps=0.01   pulses=5  T= 76.6564  delta=0.23738 a=-0.86699  sigma_min=4.33e-03  ret=1.7e-06  res=7e-11
+w1=0.05  eps=0.01   pulses=5  T= 78.7950  delta=1.68772 a=-0.16245  sigma_min=5.44e-03  ret=3.5e-07  res=3e-11
+w1=0.05  eps=0.01   pulses=5  T= 79.3659  delta=4.12744 a=-0.59164  sigma_min=3.77e-03  ret=2.2e-06  res=3e-11
+w1=0.05  eps=0.01   pulses=5  T= 79.5083  delta=1.31794 a=-1.18997  sigma_min=3.19e-03  ret=1.1e-06  res=7e-11
+w1=0.05  eps=0.01   pulses=5  T= 79.5154  delta=3.68080 a=-0.39756  sigma_min=3.02e-03  ret=2.2e-06  res=2e-10
+w1=0.05  eps=0.01   pulses=5  T= 79.9400  delta=0.75819 a=-1.45858  sigma_min=3.35e-03  ret=5.6e-07  res=5e-11
+w1=0.05  eps=0.01   pulses=5  T= 80.6357  delta=0.51235 a=+0.56225  sigma_min=3.15e-03  ret=7.6e-07  res=4e-11
+w1=0.05  eps=0.01   pulses=5  T= 81.8049  delta=2.51502 a=-0.55066  sigma_min=3.12e-03  ret=1.7e-06  res=5e-11
+w1=0.05  eps=0.01   pulses=5  T= 81.9624  delta=2.16991 a=-0.51383  sigma_min=3.60e-03  ret=5.9e-06  res=2e-10
+w1=0.05  eps=0.01   pulses=5  T= 83.7848  delta=1.03061 a=+0.21793  sigma_min=3.01e-03  ret=5.1e-06  res=9e-11
+w1=0.05  eps=0.01   pulses=5  T= 83.8565  delta=4.02834 a=+0.21058  sigma_min=3.34e-03  ret=5.2e-06  res=3e-11
+w1=0.05  eps=0.01   pulses=5  T= 83.8795  delta=0.85597 a=+0.19006  sigma_min=3.55e-03  ret=6.7e-05  res=3e-10
+w1=0.05  eps=0.01   pulses=6  T= 91.9047  delta=3.72285 a=-1.45058  sigma_min=8.81e-02  ret=6.1e-06  res=9e-12
+w1=0.05  eps=0.01   pulses=7  T= 93.4527  delta=6.21308 a=+0.31712  sigma_min=4.91e-03  ret=5.3e-07  res=3e-11
+w1=0.05  eps=0.01   pulses=6  T= 94.6889  delta=2.50452 a=+0.62367  sigma_min=2.41e-02  ret=3.2e-06  res=6e-12
+w1=0.05  eps=0.01   pulses=7  T= 95.4535  delta=4.33843 a=+1.45829  sigma_min=3.40e-03  ret=1.0e-06  res=3e-11
+w1=0.05  eps=0.01   pulses=7  T=100.4094  delta=1.55596 a=+0.93500  sigma_min=4.81e-03  ret=3.3e-06  res=8e-11
+w1=0.05  eps=0.01   pulses=7  T=100.7629  delta=1.37664 a=+0.42124  sigma_min=3.52e-03  ret=2.8e-06  res=4e-11
+w1=0.05  eps=0.01   pulses=7  T=100.8175  delta=3.52335 a=+1.37007  sigma_min=3.22e-03  ret=9.3e-07  res=4e-11
+w1=0.05  eps=0.01   pulses=7  T=101.3045  delta=3.27868 a=+0.66303  sigma_min=2.67e-03  ret=1.5e-06  res=5e-11
+w1=0.05  eps=0.01   pulses=7  T=101.8395  delta=0.37932 a=-0.66354  sigma_min=3.35e-03  ret=8.9e-06  res=2e-10
+w1=0.05  eps=0.01   pulses=7  T=102.0015  delta=3.08288 a=-0.51345  sigma_min=3.92e-03  ret=6.2e-07  res=2e-11
+w1=0.05  eps=0.01   pulses=7  T=102.9765  delta=2.63708 a=+1.16333  sigma_min=3.56e-03  ret=5.2e-06  res=6e-11
+w1=0.05  eps=0.01   pulses=7  T=103.3862  delta=2.08711 a=+0.93510  sigma_min=3.25e-03  ret=7.3e-07  res=1e-11
+w1=0.05  eps=0.01   pulses=7  T=104.0984  delta=1.73647 a=-0.12395  sigma_min=3.44e-03  ret=1.7e-05  res=2e-10
+w1=0.05  eps=0.01   pulses=6  T=104.8784  delta=2.32997 a=+1.38733  sigma_min=1.48e-02  ret=5.3e-02  res=2e-10
+w1=0.05  eps=0.01   pulses=7  T=105.1398  delta=4.01005 a=-1.28858  sigma_min=3.40e-03  ret=1.9e-05  res=5e-11
+w1=0.05  eps=0.01   pulses=7  T=105.8119  delta=0.70064 a=+0.72338  sigma_min=3.35e-03  ret=2.4e-05  res=2e-10
+w1=0.05  eps=0.01   pulses=7  T=109.4883  delta=1.05524 a=-0.49224  sigma_min=3.41e-03  ret=3.8e-05  res=2e-10
+w1=0.05  eps=0.01   pulses=9  T=114.5961  delta=0.15084 a=-1.16714  sigma_min=2.31e-03  ret=1.1e-06  res=2e-10
+w1=0.05  eps=0.01   pulses=8  T=114.8720  delta=1.84416 a=+0.33367  sigma_min=2.76e-02  ret=7.1e-06  res=3e-12
+w1=0.05  eps=0.01   pulses=9  T=117.0986  delta=4.17889 a=-0.62440  sigma_min=3.33e-03  ret=1.2e-06  res=2e-11
+w1=0.05  eps=0.01   pulses=9  T=121.5753  delta=0.87685 a=+0.27151  sigma_min=3.86e-03  ret=4.8e-05  res=6e-10
+w1=0.05  eps=0.01   pulses=9  T=121.8167  delta=1.54105 a=-0.82223  sigma_min=4.33e-03  ret=2.1e-06  res=1e-10
+w1=0.05  eps=0.01   pulses=9  T=122.1243  delta=1.38553 a=-1.26979  sigma_min=3.90e-03  ret=1.8e-05  res=1e-10
+w1=0.05  eps=0.01   pulses=9  T=122.1291  delta=3.46896 a=-0.12685  sigma_min=3.03e-03  ret=8.0e-07  res=1e-11
+w1=0.05  eps=0.01   pulses=9  T=122.4105  delta=3.33633 a=-0.54462  sigma_min=2.61e-03  ret=8.2e-07  res=3e-11
+w1=0.05  eps=0.01   pulses=9  T=127.1009  delta=3.14892 a=-0.07573  sigma_min=3.11e-03  ret=8.9e-05  res=7e-10
+w1=0.05  eps=0.01   pulses=9  T=127.4279  delta=0.34523 a=-1.10137  sigma_min=3.48e-03  ret=1.4e-05  res=2e-10
+w1=0.05  eps=0.01   pulses=9  T=128.4052  delta=2.61573 a=+1.02746  sigma_min=3.35e-03  ret=7.2e-05  res=2e-10
+w1=0.05  eps=0.01   pulses=9  T=128.6972  delta=2.45093 a=+0.64044  sigma_min=3.95e-03  ret=2.6e-05  res=9e-11
+w1=0.05  eps=0.01   pulses=9  T=130.5608  delta=4.01445 a=-1.43668  sigma_min=3.34e-03  ret=7.4e-04  res=7e-10
+w1=0.05  eps=0.01   pulses=9  T=131.5536  delta=0.70009 a=-0.03891  sigma_min=3.35e-03  ret=6.3e-04  res=4e-10
+w1=0.05  eps=0.01   pulses=11  T=135.9191  delta=0.20878 a=+0.30713  sigma_min=1.29e-03  ret=2.3e-06  res=3e-10
+w1=0.05  eps=0.01   pulses=11  T=136.1463  delta=5.25336 a=+1.11600  sigma_min=2.64e-03  ret=3.3e-07  res=1e-11
+w1=0.05  eps=0.01   pulses=11  T=136.4453  delta=4.93795 a=+0.85476  sigma_min=5.32e-03  ret=4.9e-07  res=3e-11
+w1=0.05  eps=0.01   pulses=11  T=140.0300  delta=2.95285 a=-0.93684  sigma_min=4.77e-03  ret=9.3e-07  res=3e-11
+w1=0.05  eps=0.01   pulses=11  T=140.5448  delta=2.74087 a=+1.40447  sigma_min=3.62e-03  ret=4.6e-07  res=5e-11
+w1=0.05  eps=0.01   pulses=11  T=143.5035  delta=1.38635 a=+0.15368  sigma_min=4.06e-03  ret=1.7e-04  res=4e-10
+w1=0.1   eps=0.0001 pulses=1  T= 33.1920  delta=0.59499 a=+0.30319  sigma_min=7.81e-05  ret=5.4e-07  res=3e-11
+w1=0.1   eps=0.0001 pulses=1  T= 33.1921  delta=3.73773 a=+0.30191  sigma_min=8.78e-05  ret=5.4e-07  res=8e-12
+w1=0.1   eps=0.0001 pulses=3  T= 63.8102  delta=6.14218 a=+0.12438  sigma_min=1.36e-04  ret=3.2e-07  res=1e-10
+w1=0.1   eps=0.0001 pulses=3  T= 63.8836  delta=2.94657 a=+0.03438  sigma_min=5.05e-04  ret=3.1e-07  res=9e-11
+w1=0.1   eps=0.0001 pulses=3  T= 66.7944  delta=3.92617 a=-0.34044  sigma_min=1.57e-04  ret=6.4e-07  res=1e-10
+w1=0.1   eps=0.0001 pulses=3  T= 67.2509  delta=3.58552 a=-0.89042  sigma_min=3.73e-04  ret=6.0e-07  res=6e-10
+w1=0.1   eps=0.0001 pulses=5  T= 93.6362  delta=2.85305 a=+0.90076  sigma_min=1.11e-03  ret=3.3e-07  res=1e-10
+w1=0.1   eps=0.0001 pulses=5  T= 96.3376  delta=0.84409 a=+0.78141  sigma_min=4.55e-04  ret=6.8e-07  res=8e-11
+w1=0.1   eps=0.0001 pulses=5  T= 97.0258  delta=3.47617 a=-0.05086  sigma_min=2.59e-04  ret=6.0e-07  res=9e-11
+w1=0.1   eps=0.0001 pulses=5  T= 98.5789  delta=5.46408 a=+1.21482  sigma_min=1.79e-04  ret=3.3e-07  res=3e-10
+w1=0.1   eps=0.0001 pulses=7  T=119.5448  delta=2.46924 a=+0.13075  sigma_min=1.31e-04  ret=2.8e-07  res=2e-10
+w1=0.1   eps=0.0001 pulses=7  T=121.3741  delta=1.10851 a=+1.06469  sigma_min=1.07e-04  ret=7.8e-07  res=2e-10
+w1=0.1   eps=0.0001 pulses=7  T=125.9490  delta=0.85551 a=-1.32330  sigma_min=5.81e-04  ret=2.1e-06  res=8e-10
+w1=0.1   eps=0.0001 pulses=7  T=127.1718  delta=6.23047 a=+0.34318  sigma_min=3.47e-04  ret=4.9e-07  res=2e-10
+w1=0.1   eps=0.0001 pulses=7  T=127.3211  delta=2.98014 a=+0.15905  sigma_min=1.19e-04  ret=4.4e-07  res=5e-10
+w1=0.1   eps=0.0001 pulses=7  T=128.9269  delta=4.92760 a=+1.36330  sigma_min=1.98e-04  ret=6.0e-07  res=6e-15
+w1=0.1   eps=0.0001 pulses=7  T=129.6092  delta=4.42073 a=+0.53824  sigma_min=3.23e-04  ret=8.1e-07  res=3e-10
+w1=0.1   eps=0.0001 pulses=9  T=148.8216  delta=2.72948 a=-1.57026  sigma_min=5.02e-05  ret=4.4e-07  res=1e-10
+w1=0.1   eps=0.001  pulses=1  T= 33.1803  delta=0.59497 a=+0.32794  sigma_min=7.80e-04  ret=5.4e-07  res=5e-11
+w1=0.1   eps=0.001  pulses=1  T= 33.1808  delta=3.74796 a=+0.31513  sigma_min=8.76e-04  ret=5.4e-07  res=5e-11
+w1=0.1   eps=0.001  pulses=3  T= 59.3189  delta=0.03295 a=-0.70928  sigma_min=4.95e-03  ret=3.9e-07  res=7e-11
+w1=0.1   eps=0.001  pulses=3  T= 59.3866  delta=3.13633 a=-0.80856  sigma_min=1.77e-03  ret=3.8e-07  res=5e-11
+w1=0.1   eps=0.001  pulses=3  T= 62.6260  delta=3.87720 a=+1.55877  sigma_min=2.86e-03  ret=1.2e-06  res=3e-10
+w1=0.1   eps=0.001  pulses=3  T= 62.6281  delta=0.70873 a=-1.56047  sigma_min=2.17e-03  ret=4.8e-07  res=1e-10
+w1=0.1   eps=0.001  pulses=3  T= 62.9323  delta=0.49626 a=+1.20095  sigma_min=3.72e-03  ret=5.2e-07  res=8e-11
+w1=0.1   eps=0.001  pulses=3  T= 62.9621  delta=3.63741 a=+1.14135  sigma_min=4.96e-03  ret=5.1e-07  res=1e-10
+w1=0.1   eps=0.001  pulses=5  T= 81.5634  delta=5.54837 a=-0.22141  sigma_min=1.27e-03  ret=2.8e-07  res=4e-11
+w1=0.1   eps=0.001  pulses=5  T= 82.9446  delta=4.53306 a=+1.23776  sigma_min=1.83e-04  ret=6.7e-07  res=4e-11
+w1=0.1   eps=0.001  pulses=5  T= 84.7533  delta=6.27709 a=-0.89462  sigma_min=6.85e-03  ret=1.3e-06  res=1e-10
+w1=0.1   eps=0.001  pulses=5  T= 87.3346  delta=1.22426 a=-0.88544  sigma_min=5.83e-03  ret=1.1e-06  res=9e-11
+w1=0.1   eps=0.001  pulses=5  T= 88.7202  delta=0.18146 a=+0.59927  sigma_min=2.41e-03  ret=1.5e-06  res=1e-10
+w1=0.1   eps=0.001  pulses=5  T= 89.4985  delta=2.77110 a=-0.37252  sigma_min=3.97e-03  ret=4.3e-07  res=2e-10
+w1=0.1   eps=0.001  pulses=5  T= 89.9777  delta=2.41772 a=-0.95467  sigma_min=2.53e-03  ret=1.4e-06  res=2e-10
+w1=0.1   eps=0.001  pulses=5  T= 90.1624  delta=2.26840 a=-1.16595  sigma_min=3.66e-03  ret=2.7e-07  res=1e-10
+w1=0.1   eps=0.001  pulses=7  T=106.1773  delta=6.11523 a=+0.59049  sigma_min=7.95e-04  ret=4.4e-07  res=2e-10
+w1=0.1   eps=0.001  pulses=7  T=109.0315  delta=4.01419 a=+0.26093  sigma_min=1.26e-03  ret=7.7e-07  res=2e-10
+w1=0.1   eps=0.001  pulses=7  T=110.1384  delta=6.27443 a=-1.02018  sigma_min=6.07e-03  ret=7.0e-07  res=1e-10
+w1=0.1   eps=0.001  pulses=7  T=113.7107  delta=0.52817 a=+0.89696  sigma_min=1.46e-03  ret=9.9e-07  res=1e-10
+w1=0.1   eps=0.001  pulses=7  T=113.9310  delta=0.32063 a=+0.66638  sigma_min=5.61e-03  ret=7.1e-07  res=4e-11
+w1=0.1   eps=0.001  pulses=7  T=116.3260  delta=1.71357 a=+0.87808  sigma_min=3.25e-03  ret=2.7e-06  res=1e-10
+w1=0.1   eps=0.001  pulses=9  T=134.0896  delta=1.09864 a=+0.54031  sigma_min=1.45e-03  ret=6.9e-07  res=6e-11
+w1=0.1   eps=0.001  pulses=9  T=134.4374  delta=0.83039 a=+0.13329  sigma_min=6.37e-04  ret=6.7e-07  res=6e-10
+w1=0.1   eps=0.001  pulses=9  T=135.4080  delta=3.23519 a=-1.05352  sigma_min=7.65e-04  ret=7.2e-07  res=2e-10
+w1=0.1   eps=0.001  pulses=9  T=136.9735  delta=2.11424 a=+0.17309  sigma_min=1.13e-03  ret=4.4e-07  res=1e-10
+w1=0.1   eps=0.001  pulses=9  T=140.2779  delta=2.80173 a=-0.67675  sigma_min=1.26e-03  ret=1.6e-06  res=2e-10
+w1=0.1   eps=0.001  pulses=9  T=143.4882  delta=0.35411 a=-1.35567  sigma_min=2.64e-03  ret=2.1e-05  res=8e-10
+w1=0.1   eps=0.001  pulses=9  T=143.7329  delta=0.17263 a=+1.49121  sigma_min=4.20e-03  ret=1.7e-04  res=6e-10
+w1=0.1   eps=0.001  pulses=9  T=143.9904  delta=3.14134 a=+1.15880  sigma_min=4.87e-03  ret=3.4e-06  res=2e-12
+w1=0.1   eps=0.01   pulses=1  T= 33.0641  delta=3.73600 a=+0.57326  sigma_min=7.70e-03  ret=5.9e-07  res=3e-11
+w1=0.1   eps=0.01   pulses=1  T= 33.0693  delta=0.70715 a=+0.44648  sigma_min=8.62e-03  ret=5.7e-07  res=1e-11
+w1=0.1   eps=0.01   pulses=3  T= 54.7734  delta=3.30544 a=-1.38282  sigma_min=8.15e-03  ret=6.6e-07  res=9e-11
+w1=0.1   eps=0.01   pulses=3  T= 54.8758  delta=0.24476 a=+1.44052  sigma_min=8.91e-03  ret=5.3e-07  res=2e-11
+w1=0.1   eps=0.01   pulses=3  T= 58.2544  delta=3.81769 a=+0.72364  sigma_min=7.11e-03  ret=1.4e-06  res=1e-10
+w1=0.1   eps=0.01   pulses=3  T= 58.3264  delta=3.65723 a=+0.75461  sigma_min=6.62e-03  ret=4.7e-06  res=1e-10
+w1=0.1   eps=0.01   pulses=3  T= 62.7727  delta=0.69587 a=+1.31372  sigma_min=7.33e-03  ret=5.4e-04  res=9e-10
+w1=0.1   eps=0.01   pulses=5  T= 72.1208  delta=6.01980 a=-1.23654  sigma_min=9.47e-03  ret=4.9e-07  res=9e-11
+w1=0.1   eps=0.01   pulses=5  T= 74.4751  delta=4.08252 a=-0.71273  sigma_min=5.00e-03  ret=4.7e-07  res=3e-11
+w1=0.1   eps=0.01   pulses=5  T= 75.6651  delta=3.44551 a=+0.83724  sigma_min=5.71e-03  ret=5.9e-07  res=3e-11
+w1=0.1   eps=0.01   pulses=5  T= 75.7159  delta=3.41888 a=+0.76285  sigma_min=2.05e-03  ret=6.6e-07  res=4e-11
+w1=0.1   eps=0.01   pulses=5  T= 77.0194  delta=2.37518 a=-0.73565  sigma_min=7.00e-03  ret=4.6e-07  res=6e-11
+w1=0.1   eps=0.01   pulses=5  T= 78.2824  delta=1.49175 a=+0.81570  sigma_min=5.87e-03  ret=1.3e-05  res=1e-10
+w1=0.1   eps=0.01   pulses=5  T= 79.4102  delta=3.84026 a=-0.64194  sigma_min=7.54e-03  ret=1.8e-05  res=1e-10
+w1=0.1   eps=0.01   pulses=5  T= 80.2119  delta=0.34651 a=+1.29363  sigma_min=7.14e-03  ret=5.6e-05  res=3e-10
+w1=0.1   eps=0.01   pulses=5  T= 80.4505  delta=3.14933 a=+1.20411  sigma_min=7.17e-03  ret=1.0e-04  res=1e-10
+w1=0.1   eps=0.01   pulses=5  T= 80.9414  delta=2.59813 a=+0.80990  sigma_min=6.24e-03  ret=2.2e-05  res=5e-10
+w1=0.1   eps=0.01   pulses=7  T= 95.5371  delta=1.14476 a=+1.08495  sigma_min=8.27e-03  ret=4.9e-07  res=1e-10
+w1=0.1   eps=0.01   pulses=7  T= 96.0065  delta=0.90201 a=+0.38560  sigma_min=6.08e-03  ret=9.0e-06  res=3e-10
+w1=0.1   eps=0.01   pulses=7  T= 96.5829  delta=3.53783 a=-0.08462  sigma_min=6.89e-03  ret=1.1e-05  res=6e-10
+w1=0.1   eps=0.01   pulses=7  T=100.5946  delta=3.84150 a=+1.09686  sigma_min=7.68e-03  ret=9.2e-05  res=5e-11
+w1=0.1   eps=0.01   pulses=7  T=100.8803  delta=0.54107 a=+0.75067  sigma_min=7.26e-03  ret=1.1e-05  res=2e-10
+w1=0.1   eps=0.01   pulses=7  T=101.0408  delta=3.31680 a=+0.83831  sigma_min=6.23e-03  ret=1.2e-04  res=2e-10
+w1=0.1   eps=0.01   pulses=7  T=104.8029  delta=3.66534 a=-0.61922  sigma_min=7.61e-03  ret=1.4e-03  res=2e-10
+w1=0.1   eps=0.01   pulses=9  T=114.5043  delta=5.62331 a=-0.53179  sigma_min=5.99e-03  ret=2.7e-06  res=5e-11
+w1=0.1   eps=0.01   pulses=9  T=115.4347  delta=2.12661 a=+1.39103  sigma_min=7.00e-03  ret=8.9e-07  res=8e-11
+w1=0.1   eps=0.01   pulses=9  T=116.0923  delta=1.67332 a=+0.55476  sigma_min=6.31e-03  ret=6.2e-06  res=3e-10
+w1=0.1   eps=0.01   pulses=9  T=117.7789  delta=3.49105 a=-1.41990  sigma_min=5.19e-03  ret=2.5e-06  res=1e-10
+w1=0.1   eps=0.01   pulses=9  T=118.8455  delta=2.42173 a=+0.60676  sigma_min=6.43e-03  ret=9.4e-06  res=2e-10
+w1=0.1   eps=0.01   pulses=9  T=118.9726  delta=5.42076 a=+0.40164  sigma_min=6.43e-03  ret=9.5e-05  res=3e-10
+w1=0.1   eps=0.01   pulses=9  T=119.7352  delta=4.68862 a=-0.31400  sigma_min=5.95e-03  ret=7.7e-06  res=1e-10
+w1=0.1   eps=0.01   pulses=9  T=123.5145  delta=2.27261 a=+1.16353  sigma_min=6.38e-03  ret=5.1e-05  res=7e-10
+w1=0.1   eps=0.01   pulses=9  T=124.3154  delta=4.52312 a=+0.34324  sigma_min=7.15e-03  ret=4.9e-05  res=3e-10
+w1=0.1   eps=0.01   pulses=11  T=137.5183  delta=1.08202 a=-0.90678  sigma_min=5.94e-03  ret=4.6e-06  res=8e-11
+w1=0.1   eps=0.01   pulses=11  T=138.8790  delta=3.50475 a=+0.51371  sigma_min=6.72e-03  ret=1.3e-05  res=5e-10
+w1=0.1   eps=0.01   pulses=11  T=139.6634  delta=2.80872 a=-0.45811  sigma_min=6.33e-03  ret=4.6e-07  res=1e-10
+w1=0.1   eps=0.01   pulses=11  T=140.1112  delta=5.41189 a=-0.86224  sigma_min=6.97e-03  ret=2.2e-04  res=4e-10
+w1=0.1   eps=0.01   pulses=11  T=143.5127  delta=3.14262 a=+1.12769  sigma_min=6.91e-03  ret=6.8e-04  res=9e-10
+w1=0.1   eps=0.01   pulses=11  T=145.4802  delta=4.53864 a=-1.03098  sigma_min=7.54e-03  ret=2.9e-04  res=4e-10
