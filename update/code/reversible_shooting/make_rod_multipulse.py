@@ -17,6 +17,9 @@ from scipy.integrate import solve_ivp
 from scipy.optimize import root
 from scipy.spatial.transform import Rotation
 import reversible_shooting as R
+import os
+HERE = os.path.dirname(os.path.abspath(__file__))
+DATA, IMG = os.path.join(HERE, "..", "data"), os.path.join(HERE, "..", "img")
 
 COL = {0.01: "#257de0", 0.02: "#00b894", 0.05: "#f2a600", 0.1: "#f47230"}
 fig = plt.figure(figsize=(12, 8.2))
@@ -25,7 +28,7 @@ fig = plt.figure(figsize=(12, 8.2))
 ax = fig.add_subplot(2, 2, 1)
 astar = []
 for e, c in COL.items():
-    d = json.load(open("../data/comp1_eps%g.json" % e))
+    d = json.load(open(os.path.join(DATA, "comp1_eps%g.json" % e)))
     for k, ls in (("A", "-"), ("B", "--")):
         r = np.array(d[k])
         ax.plot(r[:, 1], r[:, -1], ls, color=c, lw=1.5,
@@ -38,7 +41,7 @@ ax.set_title("(a) primary helix orbits A (solid), B (dashed): fold", fontsize=9.
 
 # (b) fold amplitude and rod splitting
 ax = fig.add_subplot(2, 2, 2)
-br = np.array(json.load(open("../data/comp2_eps0.1.json"))[0]["br"])
+br = np.array(json.load(open(os.path.join(DATA, "comp2_eps0.1.json")))[0]["br"])
 astar = np.array(astar)
 ax.loglog(br[:, 0], abs(br[:, 3]), color="#6a4ce2", lw=1.8, label=r"rod splitting $|g|$ (primary)")
 ax.loglog(astar[:, 0], astar[:, 1], "o", color="#ec4647", ms=6, label=r"fold amplitude $a^*$")
@@ -53,7 +56,7 @@ ax.set_title(r"(b) $a^*\approx2.2\,|g|$: helix orbits exist down to the rod's sp
 
 # (c) codimension-one curve of 3-pulse rod orbits
 ax = fig.add_subplot(2, 2, 3)
-cv = np.array(sorted(json.load(open("../data/curve3.json"))))
+cv = np.array(sorted(json.load(open(os.path.join(DATA, "curve3.json")))))
 ax.plot(cv[:, 0], cv[:, 3], "-", color="#257de0", lw=1.8, label="3-pulse rod orbits")
 ax.plot([0.3], [0.094114], "s", color="#f47230", ms=6, label=r"5-pulse rod orbit ($\bar\lambda=0.3$)")
 ax.plot([0.3], [0.016927], "o", color="#257de0", ms=6)
@@ -112,6 +115,6 @@ ax.set_title(r"(d) 3-pulse rod orbit, $\bar\lambda=0.3$, $\varepsilon=%.5f$, $T=
 for a_ in fig.axes[:3]:
     for sp in ("top", "right"): a_.spines[sp].set_visible(False)
 fig.tight_layout()
-fig.savefig("../img/rod-multipulse.pdf")
-fig.savefig("../img/rod-multipulse.png", dpi=180)
+fig.savefig(os.path.join(IMG, "rod-multipulse.pdf"))
+fig.savefig(os.path.join(IMG, "rod-multipulse.png"), dpi=180)
 print("3-pulse rod orbit:", s.x, "res", np.abs(s.fun).max())

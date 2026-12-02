@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+# Fortran build products of shooting/
+shooting/*.o
+shooting/run

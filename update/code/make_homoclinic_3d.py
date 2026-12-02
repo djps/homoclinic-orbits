@@ -5,9 +5,11 @@ Integrates the frame R' = R u^ and centreline r' = R g alongside the body equati
 with the field along z. Output: homoclinic3d.json
 """
 
-import json, numpy as np
+import json, os, sys, numpy as np
 from scipy.integrate import solve_ivp
 from scipy.spatial.transform import Rotation
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, "reversible_shooting"))
 import reversible_shooting as RS
 
 def frame_to_field(B):
@@ -67,10 +69,10 @@ for o in out:   # centre the apex (s = T) at the origin
 
 json.dump([dict(name=o["name"], T=round(float(o["T"]), 4), s=np.round(o["s"], 4).tolist(),
                 r=np.round(o["r"], 4).tolist(), d=[float("%.3g" % v) for v in o["d"]]) for o in out],
-          open("data/homoclinic3d.json", "w"))
+          open(os.path.join(HERE, "data", "homoclinic3d.json"), "w"))
 
 # build the self-contained viewer from the template
-d = json.load(open("data/homoclinic3d.json"))
+d = json.load(open(os.path.join(HERE, "data", "homoclinic3d.json")))
 for o in d:
     k = max(1, len(o["s"])//900)
     for key in ("s", "r", "d"):
@@ -80,5 +82,8 @@ d[0]["name"] = "straight rod, integrable (ε = 0)"
 for o in d[1:]:
     o["name"] = o["name"].replace(" (eps = 0.05)", "")
 
-html = open("homoclinic_3d_template.html").read().replace("__DATA__", json.dumps(d, separators=(",", ":")))
-open("img/homoclinic-3d.html", "w").write(html.replace("(black-free curve, ε = 0)", "(ε = 0)"))
+TEMPLATE = os.path.join(HERE, "homoclinic_3d_template.html")
+if not os.path.exists(TEMPLATE):                     # the viewer template is not in the repository yet
+    sys.exit("wrote data/homoclinic3d.json; %s not found, skipping img/homoclinic-3d.html" % TEMPLATE)
+html = open(TEMPLATE).read().replace("__DATA__", json.dumps(d, separators=(",", ":")))
+open(os.path.join(HERE, "img", "homoclinic-3d.html"), "w").write(html.replace("(black-free curve, ε = 0)", "(ε = 0)"))

@@ -9,7 +9,9 @@ perturbation Rod.thesis(eps): isotropic compliance 1/J = 1/K_a = eps (the Fortra
 
 For each helix amplitude w1 and each eps: 36 departure phases, Tmax = 150, Shooter.guesses,
 then solve each candidate, de-duplicate, and record T, the number of pulses, sigma_min
-(transversality) and the return distance after 2T.
+(transversality), the return distance from reversibility (R.mirror_distance) and, as a diagnostic,
+the forward-integrated return distance after 2T. Acceptance: R.accepted (|G(T)| < 1e-9, sigma_min > 0,
+mirror <= 1e-5).
 
 Usage: python3 helix_thesis.py [--sigma-max 0.03] [--workers N]
 Output: ../data/helix_thesis.json
@@ -52,7 +54,7 @@ def solve(task):
     z[2] = (z[2] + np.pi/2) % np.pi - np.pi/2          # reversor angle is defined mod pi
     return dict(eps=eps, w1=w1, delta=z[0], T=z[1], a=z[2], res=res, jac_svmin=sv[-1],
                 sigma_min=R.transversality(S, z)[-1],
-                ret=R.return_distance(S, z),
+                ret=R.return_distance(S, z), mirror=R.mirror_distance(S, z),
                 pulses=R.count_pulses(S, z, prominence=0.5))
 
 
@@ -84,8 +86,9 @@ def main():
     json.dump(out, open(OUT, "w"), indent=1)
     print("%d distinct orbits, %.0fs total -> %s" % (len(orbits), time.time() - t0, OUT))
     for o in orbits:
-        print("w1=%-5g eps=%-6g pulses=%d  T=%8.4f  delta=%.5f a=%+.5f  sigma_min=%.2e  ret=%.1e  res=%.0e"
-              % (o["w1"], o["eps"], o["pulses"], o["T"], o["delta"], o["a"], o["sigma_min"], o["ret"], o["res"]))
+        print("w1=%-5g eps=%-6g pulses=%d  T=%8.4f  delta=%.5f a=%+.5f  sigma_min=%.2e  mirror=%.1e  ret=%.1e  res=%.0e  %s"
+              % (o["w1"], o["eps"], o["pulses"], o["T"], o["delta"], o["a"], o["sigma_min"], o["mirror"], o["ret"],
+                 o["res"], "ok" if R.accepted(o) else "REJECTED"))
 
 
 if __name__ == "__main__":

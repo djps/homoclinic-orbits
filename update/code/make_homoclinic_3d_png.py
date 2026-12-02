@@ -2,15 +2,16 @@
 """
 Static 2x2 figure of the helix homoclinic orbits (eps = 0.05) in the style of
 thesis Figure 6.7: gnuplot-like oblique view with the floor of the box, axial coordinate z along the long
-edge of the box, full length of each orbit.  Reads homoclinic3d.json
-(from make_homoclinic_3d.py).  Output: ../img/homoclinic-3d.png and .pdf
+edge of the box, full length of each orbit.  Reads data/homoclinic3d.json
+(from make_homoclinic_3d.py).  Output: img/homoclinic-3d.png and .pdf
 """
-import json, numpy as np, matplotlib
+import json, os, numpy as np, matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 COL = ["#f47230", "#00b894", "#d28e05", "#e24d8b"]
-D = json.load(open("homoclinic3d.json"))[1:]          # the four helix orbits
+HERE = os.path.dirname(os.path.abspath(__file__))
+D = json.load(open(os.path.join(HERE, "data", "homoclinic3d.json")))[1:]          # the four helix orbits
 fig = plt.figure(figsize=(12, 6.4))
 for k, (o, c) in enumerate(zip(D, COL)):
     r = np.array(o["r"])
@@ -42,5 +43,5 @@ for k, (o, c) in enumerate(zip(D, COL)):
 fig.suptitle(r"Reversible homoclinic orbits to a small helix: $(m,\bar\lambda)=(1,0.3)$, "
              r"$\nu=1/3$, $\varepsilon=0.05$; field along $z$", fontsize=11)
 fig.subplots_adjust(left=0.0, right=0.98, top=0.93, bottom=0.02, wspace=0.0, hspace=0.0)
-fig.savefig("../img/homoclinic-3d.png", dpi=200, bbox_inches="tight", pad_inches=0.15)
-fig.savefig("../img/homoclinic-3d.pdf", bbox_inches="tight", pad_inches=0.15)
+fig.savefig(os.path.join(HERE, "img", "homoclinic-3d.png"), dpi=200, bbox_inches="tight", pad_inches=0.15)
+fig.savefig(os.path.join(HERE, "img", "homoclinic-3d.pdf"), bbox_inches="tight", pad_inches=0.15)

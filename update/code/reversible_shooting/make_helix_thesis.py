@@ -2,8 +2,8 @@
 """
 Thesis Fig. 6.7 style figure of the helix homoclinic orbits at the thesis parameters
 (m, lambda) = (1.7, 1/5), nu = 1/3, perturbation Rod.thesis(eps).
-For each of the four smallest pulse numbers found, it draws the accepted solution (return
-distance <= 1e-5) with the smallest T at the chosen (eps, w1).
+For each of the four smallest pulse numbers found, it draws the accepted solution
+(R.accepted: |G(T)| < 1e-9, sigma_min > 0, mirror return distance <= 1e-5) with the smallest T at the chosen (eps, w1).
 Reads ../data/helix_thesis.json (from helix_thesis.py).
 Usage: python3 make_helix_thesis.py [eps] [w1]
 Output: ../img/helix-thesis-3d.png and .pdf
@@ -48,7 +48,7 @@ def centreline(rod, y0, S, n=3000):
 
 def main():
     D = json.load(open(os.path.join(HERE, "..", "data", "helix_thesis.json")))
-    sel = [o for o in D["orbits"] if o["eps"] == EPS and o["w1"] == W1 and o["ret"] <= 1e-5]
+    sel = [o for o in D["orbits"] if o["eps"] == EPS and o["w1"] == W1 and R.accepted(o)]
     picks = [min((o for o in sel if o["pulses"] == p), key=lambda o: o["T"])
              for p in sorted({o["pulses"] for o in sel})[:4]]
     S = shooter(EPS, W1)

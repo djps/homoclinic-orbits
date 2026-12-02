@@ -223,5 +223,19 @@ def count_pulses(S, z, prominence=0.5, n=8000):
 
 
 def return_distance(S, z):
-    """Distance from y(2T) to the helix's twist orbit."""
+    """Distance from y(2T) to the helix's twist orbit, by forward integration over [0, 2T].
+    Diagnostic only: for long orbits it is dominated by integration error (growth ~ exp(2 kappa T))."""
     return orbit_distance(S.rod.flow(S.start(z[0]), 2*z[1]).y[:, -1], S.yh)
+
+
+def mirror_distance(S, z):
+    """Return distance from reversibility: if G(T) = 0 then y(T + s) = R_a y(T - s), so
+    y(2T) = R_a y(0) exactly.  Distance of R_a y(0) from the helix's twist orbit; needs no integration."""
+    return orbit_distance(reflect(z[2]) @ S.start(z[0]), S.yh)
+
+
+def accepted(o, tol_res=1e-9, tol_mirror=1e-5):
+    """Acceptance of a solved orbit record (dict with res, sigma_min, mirror): the three
+    reversibility conditions hold (|G(T)| < tol_res), the orbit is transversal (sigma_min > 0)
+    and R_a y(0) lies on the helix's orbit to tol_mirror."""
+    return o["res"] < tol_res and o["sigma_min"] > 0 and o["mirror"] <= tol_mirror

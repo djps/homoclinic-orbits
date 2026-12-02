@@ -20,9 +20,11 @@ def shooter(e, y=y0, rel=True):
     return R.Shooter(rod, y, 0.0)
 
 import os
-DATA = "helix_homoclinic_data.npz"
-if os.path.exists(DATA):
-    d = np.load(DATA, allow_pickle=True);
+HERE = os.path.dirname(os.path.abspath(__file__))
+DATA, IMG = os.path.join(HERE, "..", "data"), os.path.join(HERE, "..", "img")
+CACHE = os.path.join(HERE, "helix_homoclinic_data.npz")
+if os.path.exists(CACHE):
+    d = np.load(CACHE, allow_pickle=True);
     prof = d["prof"].item();
     tr = d["tr"];
     miss = d["miss"]
@@ -57,7 +59,7 @@ else:
     print("rod third condition", miss)
 
 
-    np.savez(DATA, prof=np.array(prof, dtype=object), tr=tr, miss=miss)
+    np.savez(CACHE, prof=np.array(prof, dtype=object), tr=tr, miss=miss)
 
 fig, ax = plt.subplots(1, 2, figsize=(11, 3.8), gridspec_kw=dict(width_ratios=[1.6, 1]))
 for c, (k, (t, D)) in zip(COL, prof.items()):
@@ -66,7 +68,7 @@ ax[0].set(xlabel=r"$s$", ylabel="distance from the helix orbit", yscale="log", y
 ax[0].legend(frameon=False, fontsize=8, loc="lower center")
 ax[0].set_title(r"(a) reversible homoclinic orbits to a small helix, $\varepsilon=0.05$", fontsize=9.5, loc="left")
 ax[1].plot(EPS, tr, "o-", color=COL[0], lw=1.6, label=r"helix: $\sigma_{\min}$ (transversality)")
-br = np.array(json.load(open("../data/comp2_eps0.1.json"))[0]["br"])   # primary rod branch
+br = np.array(json.load(open(os.path.join(DATA, "comp2_eps0.1.json")))[0]["br"])   # primary rod branch
 ax[1].plot(br[:, 0], abs(br[:, 3]), "-", color=COL[1], lw=1.6, label=r"straight rod: splitting $|g|$")
 ax[1].set(xlabel=r"$\varepsilon$", ylabel="magnitude")
 ax[1].legend(frameon=False, fontsize=8, loc="upper left")
@@ -74,4 +76,4 @@ ax[1].set_title(r"(b) against $\varepsilon$", fontsize=9.5, loc="left")
 for a in ax:
     for s_ in ("top", "right"): a.spines[s_].set_visible(False)
 fig.tight_layout();
-fig.savefig("../img/helix-homoclinic.pdf")
+fig.savefig(os.path.join(IMG, "helix-homoclinic.pdf"))
