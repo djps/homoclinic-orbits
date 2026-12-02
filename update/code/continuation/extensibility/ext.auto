@@ -10,7 +10,7 @@ first = run(pgm,c='ext.1')
 save(first,'ext.1')
 dg('ext.1').writeRawFilename('firsta.dat')
 sl('ext.1')(2).writeRawFilename('firstb.dat')
-bt('ext.1')(2).writeRawFilename('firstc.dat')
+first(2).writeRawFilename('firstc.dat')  # AUTO-07p: bt(...) is not callable
 print()
 print(pgm, ": second run : increase anisotropy")
 second = run(first('UZ1'),c='ext.2')

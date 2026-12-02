@@ -12,3 +12,14 @@ continuation/homcont/[bsd].rod*
 continuation/homcont/rod.dat
 continuation/homcont/seed.par
 continuation/homcont/run_rod.auto
+continuation/enoc/*.exe
+continuation/enoc/*.o
+continuation/enoc/fort.*
+continuation/enoc/[bsd].mag.*
+continuation/extensibility/*.exe
+continuation/extensibility/*.o
+continuation/extensibility/fort.*
+continuation/extensibility/[bsd].ext.*
+continuation/extensibility/*.dat
+!continuation/extensibility/ext.dat
+!continuation/extensibility/parameters.dat

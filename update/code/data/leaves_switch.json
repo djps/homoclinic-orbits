@@ -1,0 +1,209 @@
+[
+ {
+  "lam": 0.1,
+  "m": 1.7677669525146489,
+  "between": [
+   "HH",
+   "anti"
+  ],
+  "kind": "wedge edge"
+ },
+ {
+  "lam": 0.105,
+  "m": 1.7525905609130863,
+  "between": [
+   "HH",
+   "anti"
+  ],
+  "kind": "wedge edge"
+ },
+ {
+  "lam": 0.109,
+  "m": 1.7395626068115235,
+  "between": [
+   "HH",
+   "anti"
+  ],
+  "kind": "wedge edge"
+ },
+ {
+  "lam": 0.111,
+  "m": 1.7324741363525389,
+  "between": [
+   "HH",
+   "anti"
+  ],
+  "kind": "switch"
+ },
+ {
+  "lam": 0.113,
+  "m": 1.724813461303711,
+  "between": [
+   "HH",
+   "anti"
+  ],
+  "kind": "switch"
+ },
+ {
+  "lam": 0.115,
+  "m": 1.717447280883789,
+  "between": [
+   "HH",
+   "anti"
+  ],
+  "kind": "switch"
+ },
+ {
+  "lam": 0.12,
+  "m": 1.7000591278076174,
+  "between": [
+   "HH",
+   "anti"
+  ],
+  "kind": "switch"
+ },
+ {
+  "lam": 0.15,
+  "m": 1.6216861724853513,
+  "between": [
+   "HH",
+   "anti"
+  ],
+  "kind": "switch"
+ },
+ {
+  "lam": 0.18,
+  "m": 1.5736675262451176,
+  "between": [
+   "HH",
+   "anti"
+  ],
+  "kind": "switch"
+ },
+ {
+  "lam": 0.21,
+  "m": 1.5445720672607424,
+  "between": [
+   "HH",
+   "anti"
+  ],
+  "kind": "switch"
+ },
+ {
+  "lam": 0.24,
+  "m": 1.5282772064208987,
+  "between": [
+   "HH",
+   "anti"
+  ],
+  "kind": "switch"
+ },
+ {
+  "lam": 0.27,
+  "m": 1.5209941864013672,
+  "between": [
+   "HH",
+   "anti"
+  ],
+  "kind": "switch"
+ },
+ {
+  "lam": 0.3,
+  "m": 1.5202007293701176,
+  "between": [
+   "HH",
+   "anti"
+  ],
+  "kind": "switch"
+ },
+ {
+  "lam": 0.32999999999999996,
+  "m": 1.5242992401123048,
+  "between": [
+   "HH",
+   "anti"
+  ],
+  "kind": "switch"
+ },
+ {
+  "lam": 0.36,
+  "m": 1.5325260162353511,
+  "between": [
+   "HH",
+   "anti"
+  ],
+  "kind": "switch"
+ },
+ {
+  "lam": 0.39,
+  "m": 1.543508529663086,
+  "between": [
+   "HH",
+   "anti"
+  ],
+  "kind": "switch"
+ },
+ {
+  "lam": 0.42,
+  "m": 1.5569591522216797,
+  "between": [
+   "HH",
+   "anti"
+  ],
+  "kind": "switch"
+ },
+ {
+  "lam": 0.44999999999999996,
+  "m": 1.5722957611083985,
+  "between": [
+   "HH",
+   "anti"
+  ],
+  "kind": "switch"
+ },
+ {
+  "lam": 0.48,
+  "m": 1.5891696929931642,
+  "between": [
+   "HH",
+   "anti"
+  ],
+  "kind": "switch"
+ },
+ {
+  "lam": 0.51,
+  "m": 1.607258224487305,
+  "between": [
+   "HH",
+   "anti"
+  ],
+  "kind": "switch"
+ },
+ {
+  "lam": 0.54,
+  "m": 1.6262393951416012,
+  "between": [
+   "HH",
+   "anti"
+  ],
+  "kind": "switch"
+ },
+ {
+  "lam": 0.57,
+  "m": 1.6462383270263676,
+  "between": [
+   "HH",
+   "anti"
+  ],
+  "kind": "switch"
+ },
+ {
+  "lam": 0.6,
+  "m": 1.666828536987305,
+  "between": [
+   "HH",
+   "anti"
+  ],
+  "kind": "switch"
+ }
+]
