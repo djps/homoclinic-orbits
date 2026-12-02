@@ -1,0 +1,39 @@
+46 starting zeros
+  curve from lambda=0.350 eps=0.05464 T=29.49 done (46 points)
+  curve from lambda=0.300 eps=0.01693 T=32.55 done (48 points)
+  curve from lambda=0.300 eps=0.09411 T=40.24 done (62 points)
+  curve from lambda=0.350 eps=0.00755 T=46.75 done (48 points)
+  curve from lambda=0.350 eps=0.02951 T=54.08 done (82 points)
+  curve from lambda=0.350 eps=0.08459 T=54.43 done (52 points)
+  curve from lambda=0.350 eps=0.002603 T=66.30 done (56 points)
+  curve from lambda=0.300 eps=0.003956 T=70.08 done (77 points)
+  curve from lambda=0.250 eps=0.04616 T=70.12 done (117 points)
+  curve from lambda=0.350 eps=0.07598 T=70.59 done (73 points)
+  curve from lambda=0.350 eps=0.03589 T=70.79 done (58 points)
+  curve from lambda=0.350 eps=0.001803 T=76.33 done (37 points)
+  curve from lambda=0.300 eps=0.04215 T=79.32 done (82 points)
+  curve from lambda=0.350 eps=0.02454 T=79.76 done (86 points)
+  curve from lambda=0.350 eps=0.09194 T=79.86 done (95 points)
+  curve from lambda=0.350 eps=0.0396 T=87.65 done (95 points)
+/usr/lib/python3/dist-packages/numpy/core/numeric.py:1647: RuntimeWarning: overflow encountered in multiply
+  multiply(a1, b2, out=cp0)
+/usr/lib/python3/dist-packages/numpy/core/numeric.py:1648: RuntimeWarning: overflow encountered in multiply
+  tmp = array(a2 * b1)
+/usr/lib/python3/dist-packages/numpy/core/numeric.py:1649: RuntimeWarning: invalid value encountered in subtract
+  cp0 -= tmp
+/usr/lib/python3/dist-packages/numpy/core/numeric.py:1650: RuntimeWarning: overflow encountered in multiply
+  multiply(a2, b0, out=cp1)
+/usr/lib/python3/dist-packages/numpy/core/numeric.py:1651: RuntimeWarning: overflow encountered in multiply
+  multiply(a0, b2, out=tmp)
+/usr/lib/python3/dist-packages/numpy/core/numeric.py:1652: RuntimeWarning: invalid value encountered in subtract
+  cp1 -= tmp
+/usr/lib/python3/dist-packages/numpy/core/numeric.py:1653: RuntimeWarning: overflow encountered in multiply
+  multiply(a0, b1, out=cp2)
+/usr/lib/python3/dist-packages/numpy/core/numeric.py:1654: RuntimeWarning: overflow encountered in multiply
+  multiply(a1, b0, out=tmp)
+/usr/lib/python3/dist-packages/numpy/core/numeric.py:1655: RuntimeWarning: invalid value encountered in subtract
+  cp2 -= tmp
+/home/djps/homoclinic-orbits/update/code/reversible_shooting/reversible_shooting.py:43: RuntimeWarning: overflow encountered in scalar multiply
+  g = E3 + np.array([self.iJ*n[0], self.iJ*n[1], self.iKa*n[2]])
+/home/djps/homoclinic-orbits/update/code/reversible_shooting/reversible_shooting.py:45: RuntimeWarning: invalid value encountered in add
+  np.cross(n, u) + np.cross(B, g), np.cross(B, u)])

@@ -1,0 +1,136 @@
+46 starting zeros, 13 curves already computed, 12 workers, 60 min per curve
+  curve from lambda=0.300 eps=0.001253 T=95.76 done (1 points, 3 min)
+  curve from lambda=0.300 eps=0.0561 T=117.60 done (1 points, 5 min)
+  curve from lambda=0.350 eps=0.001036 T=96.61 done (42 points, 10 min)
+  curve from lambda=0.350 eps=0.0006918 T=117.07 done (47 points, 13 min)
+  curve from lambda=0.300 eps=0.07614 T=113.59 done (59 points, 22 min)
+  curve from lambda=0.350 eps=0.09498 T=105.44 done (60 points, 23 min)
+  curve from lambda=0.350 eps=0.01709 T=98.97 done (67 points, 28 min)
+  curve from lambda=0.300 eps=0.0313 T=120.86 done (69 points, 27 min)
+  curve from lambda=0.350 eps=0.04355 T=121.57 done (80 points, 32 min)
+  curve from lambda=0.350 eps=0.03323 T=113.24 done (104 points, 41 min)
+  curve from lambda=0.350 eps=0.05195 T=122.29 done (62 points, 28 min)
+  curve from lambda=0.250 eps=0.01059 T=115.95 done (126 points, 43 min)
+  curve from lambda=0.250 eps=0.01988 T=92.30 done (165 points, 43 min)
+  curve from lambda=0.350 eps=0.0893 T=121.67 done (72 points, 33 min)
+  curve from lambda=0.350 eps=0.02637 T=122.60 done (57 points, 22 min)
+  curve from lambda=0.300 eps=0.003956 T=139.65 FAILED: LinAlgError('Array must not contain infs or NaNs')
+  curve from lambda=0.350 eps=0.07598 T=140.29 FAILED: ValueError('All components of the initial state `y0` must be finite.')
+  curve from lambda=0.300 eps=0.000404 T=163.43 done (3 points, 1 min)
+  curve from lambda=0.350 eps=0.05576 T=175.29 done (1 points, 7 min)
+  curve from lambda=0.350 eps=0.01742 T=126.02 FAILED: LinAlgError('Array must not contain infs or NaNs')
+  curve from lambda=0.300 eps=0.009267 T=135.32 done (65 points, 21 min)
+  curve from lambda=0.350 eps=0.05339 T=88.56 TIMED OUT
+  curve from lambda=0.350 eps=0.00413 T=110.39 TIMED OUT
+  curve from lambda=0.300 eps=0.04775 T=126.69 done (88 points, 33 min)
+  curve from lambda=0.350 eps=0.01754 T=152.68 done (93 points, 30 min)
+  curve from lambda=0.350 eps=0.09652 T=131.04 TIMED OUT
+  curve from lambda=0.250 eps=0.00642 T=140.62 TIMED OUT
+  curve from lambda=0.250 eps=0.02919 T=151.58 TIMED OUT
+  curve from lambda=0.350 eps=0.05736 T=155.76 TIMED OUT
+timed out: [[88.5624673988804, -10.70141661936071, 0.053393224566032134, 0.35], [110.39447395194297, -25.128751249072383, 0.004129521503784194, 0.35], [131.0444263508849, -0.9425882182610774, 0.09651687549424282, 0.35], [140.61871280923117, -19.433013648555026, 0.00641958302979379, 0.25], [151.58397217589743, -10.735813760739584, 0.029191075085056195, 0.25], [155.76147172265465, -13.628846217146048, 0.05735642008571752, 0.35]]
+curve 0: 3-pulse at start (lambda=0.350, eps=0.05464, T=29.49); 46 points, lambda in [0.2763, 0.6167], eps in [3.42e-04, 0.102], max res 5e-09, 0 folds in lambda, also from 1 other zeros
+    end: step size below ds_min lambda=0.2763 eps=3.419e-04 T=42.18 pulses=3
+    end: lambda out of range  lambda=0.6167 eps=1.016e-01 T=25.51 pulses=3
+curve 1: 5-pulse at start (lambda=0.300, eps=0.09411, T=40.24); 62 points, lambda in [0.2657, 0.6016], eps in [7.72e-04, 0.115], max res 5e-09, 0 folds in lambda, also from 0 other zeros
+    end: step size below ds_min lambda=0.2657 eps=7.719e-04 T=62.62 pulses=5
+    end: lambda out of range  lambda=0.6016 eps=1.147e-01 T=33.28 pulses=5
+curve 2: 5-pulse at start (lambda=0.350, eps=0.00755, T=46.75); 48 points, lambda in [0.3025, 0.6289], eps in [3.64e-04, 0.041], max res 5e-09, 0 folds in lambda, also from 0 other zeros
+    end: step size below ds_min lambda=0.3025 eps=3.636e-04 T=62.76 pulses=5
+    end: lambda out of range  lambda=0.6289 eps=4.108e-02 T=33.80 pulses=5
+curve 3: 7-pulse at start (lambda=0.350, eps=0.02951, T=54.08); 82 points, lambda in [0.2895, 0.6205], eps in [9.53e-04, 0.067], max res 5e-09, 0 folds in lambda, also from 1 other zeros
+    end: step size below ds_min lambda=0.2895 eps=9.533e-04 T=80.85 pulses=7
+    end: lambda out of range  lambda=0.6205 eps=6.735e-02 T=40.70 pulses=7
+curve 4: 8-pulse at start (lambda=0.350, eps=0.08459, T=54.43); 52 points, lambda in [0.2689, 0.6093], eps in [2.99e-04, 0.106], max res 3e-09, 0 folds in lambda, also from 0 other zeros
+    end: eps -> 0             lambda=0.2689 eps=2.985e-04 T=103.70 pulses=8
+    end: lambda out of range  lambda=0.6093 eps=1.064e-01 T=45.97 pulses=8
+    lambda_0 = 0.2661 (from eps >= 3.0e-04), dT/dlog(1/eps) = 8.622
+curve 5: 7-pulse at start (lambda=0.350, eps=0.002603, T=66.30); 56 points, lambda in [0.3146, 0.6241], eps in [2.91e-04, 0.025], max res 5e-09, 0 folds in lambda, also from 0 other zeros
+    end: eps -> 0             lambda=0.3146 eps=2.914e-04 T=83.79 pulses=7
+    end: lambda out of range  lambda=0.6241 eps=2.527e-02 T=43.15 pulses=7
+    lambda_0 = 0.2935 (from eps >= 2.9e-04), dT/dlog(1/eps) = 7.797
+curve 6: 9-pulse at start (lambda=0.250, eps=0.04616, T=70.12); 117 points, lambda in [0.2117, 0.6100], eps in [1.46e-03, 0.339], max res 5e-09, 1 folds in lambda, also from 0 other zeros
+    end: lambda out of range  lambda=0.6100 eps=1.187e-01 T=48.00 pulses=9
+    end: step size below ds_min lambda=0.2572 eps=1.460e-03 T=101.78 pulses=9
+    fold in lambda at lambda=0.2116 eps=0.327 T=64.34
+curve 7: 11-pulse at start (lambda=0.350, eps=0.07598, T=70.59); 73 points, lambda in [0.2742, 0.6240], eps in [1.53e-03, 0.106], max res 5e-09, 0 folds in lambda, also from 1 other zeros
+    end: step size below ds_min lambda=0.2742 eps=1.530e-03 T=120.03 pulses=11
+    end: lambda out of range  lambda=0.6240 eps=1.058e-01 T=57.87 pulses=11
+curve 8: 10-pulse at start (lambda=0.350, eps=0.03589, T=70.79); 58 points, lambda in [0.2814, 0.6004], eps in [2.78e-04, 0.071], max res 4e-09, 0 folds in lambda, also from 1 other zeros
+    end: eps -> 0             lambda=0.2814 eps=2.777e-04 T=126.91 pulses=10
+    end: lambda out of range  lambda=0.6004 eps=7.028e-02 T=52.46 pulses=10
+    lambda_0 = 0.2746 (from eps >= 2.8e-04), dT/dlog(1/eps) = 11.222
+curve 9: 8-pulse at start (lambda=0.350, eps=0.001803, T=76.33); 37 points, lambda in [0.3197, 0.6074], eps in [2.94e-04, 0.021], max res 5e-09, 0 folds in lambda, also from 0 other zeros
+    end: eps -> 0             lambda=0.3197 eps=2.938e-04 T=93.29 pulses=8
+    end: lambda out of range  lambda=0.6074 eps=2.057e-02 T=48.53 pulses=8
+    lambda_0 = 0.2985 (from eps >= 2.9e-04), dT/dlog(1/eps) = 9.324
+curve 10: 11-pulse at start (lambda=0.350, eps=0.02454, T=79.76); 86 points, lambda in [0.2951, 0.6024], eps in [1.43e-03, 0.065], max res 5e-09, 0 folds in lambda, also from 0 other zeros
+    end: step size below ds_min lambda=0.2951 eps=1.429e-03 T=117.13 pulses=11
+    end: lambda out of range  lambda=0.6024 eps=6.484e-02 T=57.16 pulses=11
+curve 11: 13-pulse at start (lambda=0.350, eps=0.09194, T=79.86); 95 points, lambda in [0.2706, 0.6069], eps in [2.45e-03, 0.115], max res 5e-09, 0 folds in lambda, also from 0 other zeros
+    end: step size below ds_min lambda=0.2706 eps=2.453e-03 T=134.52 pulses=13
+    end: lambda out of range  lambda=0.6069 eps=1.146e-01 T=66.18 pulses=13
+curve 12: 13-pulse at start (lambda=0.350, eps=0.0396, T=87.65); 95 points, lambda in [0.2878, 0.6056], eps in [1.79e-03, 0.073], max res 5e-09, 0 folds in lambda, also from 0 other zeros
+    end: step size below ds_min lambda=0.2878 eps=1.793e-03 T=135.99 pulses=13
+    end: lambda out of range  lambda=0.6056 eps=7.048e-02 T=63.28 pulses=13
+curve 13: 8-pulse at start (lambda=0.300, eps=0.001253, T=95.76); 1 points, lambda in [0.3000, 0.3000], eps in [1.25e-03, 0.001], max res 3e-09, 0 folds in lambda, also from 0 other zeros
+    end: step size below ds_min lambda=0.3000 eps=1.253e-03 T=95.76 pulses=8
+    end: step size below ds_min lambda=0.3000 eps=1.253e-03 T=95.76 pulses=8
+curve 14: 16-pulse at start (lambda=0.300, eps=0.0561, T=117.60); 1 points, lambda in [0.3000, 0.3000], eps in [5.61e-02, 0.056], max res 8e-10, 0 folds in lambda, also from 0 other zeros
+    end: step size below ds_min lambda=0.3000 eps=5.610e-02 T=117.60 pulses=16
+    end: step size below ds_min lambda=0.3000 eps=5.610e-02 T=117.60 pulses=16
+curve 15: 10-pulse at start (lambda=0.350, eps=0.001036, T=96.61); 42 points, lambda in [0.3275, 0.6062], eps in [2.86e-04, 0.016], max res 4e-09, 0 folds in lambda, also from 0 other zeros
+    end: eps -> 0             lambda=0.3275 eps=2.862e-04 T=112.13 pulses=10
+    end: lambda out of range  lambda=0.6062 eps=1.619e-02 T=58.37 pulses=10
+    lambda_0 = 0.3015 (from eps >= 2.9e-04), dT/dlog(1/eps) = 12.057
+curve 16: 12-pulse at start (lambda=0.350, eps=0.0006918, T=117.07); 47 points, lambda in [0.3344, 0.6201], eps in [2.97e-04, 0.015], max res 5e-09, 0 folds in lambda, also from 0 other zeros
+    end: eps -> 0             lambda=0.3344 eps=2.967e-04 T=129.58 pulses=12
+    end: lambda out of range  lambda=0.6201 eps=1.464e-02 T=67.38 pulses=12
+    lambda_0 = 0.3038 (from eps >= 3.0e-04), dT/dlog(1/eps) = 14.778
+curve 17: 18-pulse at start (lambda=0.300, eps=0.07614, T=113.59); 59 points, lambda in [0.2720, 0.6131], eps in [7.21e-03, 0.115], max res 4e-09, 0 folds in lambda, also from 1 other zeros
+    end: T > Tmax             lambda=0.2720 eps=7.207e-03 T=161.39 pulses=18
+    end: lambda out of range  lambda=0.6131 eps=1.152e-01 T=86.54 pulses=18
+curve 18: 12-pulse at start (lambda=0.350, eps=0.01709, T=98.97); 67 points, lambda in [0.3460, 0.6166], eps in [1.57e-02, 0.049], max res 5e-09, 0 folds in lambda, also from 0 other zeros
+    end: step size below ds_min lambda=0.3460 eps=1.569e-02 T=100.82 pulses=12
+    end: lambda out of range  lambda=0.6166 eps=4.902e-02 T=63.66 pulses=12
+curve 19: 17-pulse at start (lambda=0.300, eps=0.0313, T=120.86); 69 points, lambda in [0.2805, 0.6021], eps in [4.26e-03, 0.102], max res 5e-09, 0 folds in lambda, also from 0 other zeros
+    end: T > Tmax             lambda=0.2805 eps=4.259e-03 T=160.57 pulses=17
+    end: lambda out of range  lambda=0.6021 eps=1.024e-01 T=84.70 pulses=17
+curve 20: 19-pulse at start (lambda=0.350, eps=0.04355, T=121.57); 80 points, lambda in [0.2979, 0.6085], eps in [8.62e-03, 0.073], max res 5e-09, 0 folds in lambda, also from 0 other zeros
+    end: T > Tmax             lambda=0.2979 eps=8.621e-03 T=161.11 pulses=19
+    end: lambda out of range  lambda=0.6085 eps=7.040e-02 T=85.10 pulses=19
+curve 21: 17-pulse at start (lambda=0.350, eps=0.03323, T=113.24); 104 points, lambda in [0.2960, 0.6109], eps in [3.43e-03, 0.071], max res 5e-09, 0 folds in lambda, also from 0 other zeros
+    end: T > Tmax             lambda=0.2960 eps=3.428e-03 T=161.34 pulses=17
+    end: lambda out of range  lambda=0.6109 eps=6.960e-02 T=78.92 pulses=17
+curve 22: 18-pulse at start (lambda=0.350, eps=0.05195, T=122.29); 62 points, lambda in [0.3026, 0.6025], eps in [1.95e-02, 0.097], max res 4e-09, 0 folds in lambda, also from 0 other zeros
+    end: T > Tmax             lambda=0.3026 eps=1.949e-02 T=160.44 pulses=18
+    end: lambda out of range  lambda=0.6025 eps=9.714e-02 T=92.01 pulses=18
+curve 23: 13-pulse at start (lambda=0.250, eps=0.01059, T=115.95); 126 points, lambda in [0.1793, 0.6127], eps in [2.44e-03, 0.477], max res 5e-09, 1 folds in lambda, also from 0 other zeros
+    end: lambda out of range  lambda=0.6127 eps=1.190e-01 T=62.67 pulses=13
+    end: step size below ds_min lambda=0.2531 eps=2.444e-03 T=136.74 pulses=13
+    fold in lambda at lambda=0.1793 eps=0.4235 T=93.74
+curve 24: 11-pulse at start (lambda=0.250, eps=0.01988, T=92.30); 165 points, lambda in [0.1874, 0.6058], eps in [1.79e-03, 0.444], max res 5e-09, 1 folds in lambda, also from 0 other zeros
+    end: lambda out of range  lambda=0.6058 eps=1.184e-01 T=55.55 pulses=11
+    end: step size below ds_min lambda=0.2550 eps=1.786e-03 T=120.55 pulses=11
+    fold in lambda at lambda=0.1874 eps=0.4041 T=80.28
+curve 25: 21-pulse at start (lambda=0.350, eps=0.0893, T=121.67); 72 points, lambda in [0.2797, 0.6106], eps in [2.12e-02, 0.115], max res 5e-09, 0 folds in lambda, also from 0 other zeros
+    end: T > Tmax             lambda=0.2797 eps=2.118e-02 T=160.18 pulses=21
+    end: lambda out of range  lambda=0.6106 eps=1.150e-01 T=98.95 pulses=21
+curve 26: 18-pulse at start (lambda=0.350, eps=0.02637, T=122.60); 57 points, lambda in [0.3050, 0.6009], eps in [4.89e-03, 0.066], max res 5e-09, 0 folds in lambda, also from 0 other zeros
+    end: T > Tmax             lambda=0.3050 eps=4.888e-03 T=161.09 pulses=18
+    end: lambda out of range  lambda=0.6009 eps=6.589e-02 T=86.37 pulses=18
+curve 27: 14-pulse at start (lambda=0.300, eps=0.000404, T=163.43); 3 points, lambda in [0.2999, 0.3001], eps in [3.98e-04, 0.000], max res 5e-10, 0 folds in lambda, also from 0 other zeros
+    end: T > Tmax             lambda=0.2999 eps=3.979e-04 T=163.68 pulses=14
+    end: T > Tmax             lambda=0.3001 eps=4.102e-04 T=163.18 pulses=14
+curve 28: 24-pulse at start (lambda=0.350, eps=0.05576, T=175.29); 1 points, lambda in [0.3500, 0.3500], eps in [5.58e-02, 0.056], max res 1e-09, 0 folds in lambda, also from 0 other zeros
+    end: step size below ds_min lambda=0.3500 eps=5.576e-02 T=175.29 pulses=24
+    end: step size below ds_min lambda=0.3500 eps=5.576e-02 T=175.29 pulses=24
+curve 29: 16-pulse at start (lambda=0.300, eps=0.009267, T=135.32); 65 points, lambda in [0.2881, 0.6123], eps in [2.34e-03, 0.073], max res 5e-09, 0 folds in lambda, also from 0 other zeros
+    end: T > Tmax             lambda=0.2881 eps=2.342e-03 T=161.15 pulses=16
+    end: lambda out of range  lambda=0.6123 eps=7.023e-02 T=73.86 pulses=16
+curve 30: 19-pulse at start (lambda=0.300, eps=0.04775, T=126.69); 88 points, lambda in [0.2801, 0.6113], eps in [1.01e-02, 0.104], max res 5e-09, 0 folds in lambda, also from 0 other zeros
+    end: T > Tmax             lambda=0.2801 eps=1.012e-02 T=160.83 pulses=19
+    end: lambda out of range  lambda=0.6113 eps=1.044e-01 T=91.21 pulses=19
+curve 31: 20-pulse at start (lambda=0.350, eps=0.01754, T=152.68); 93 points, lambda in [0.3405, 0.6057], eps in [1.40e-02, 0.059], max res 5e-09, 0 folds in lambda, also from 0 other zeros
+    end: T > Tmax             lambda=0.3405 eps=1.400e-02 T=160.27 pulses=20
+    end: lambda out of range  lambda=0.6057 eps=5.869e-02 T=96.81 pulses=20

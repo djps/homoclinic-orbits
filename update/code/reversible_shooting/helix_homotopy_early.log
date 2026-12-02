@@ -1,0 +1,12 @@
+1-pulse A
+   (m, lambda) from (1, 0.3) to (1.7, 0.2)       t = 1: 84 points, p 0.0000 -> 1.0063, T 19.966 -> 34.361, max res 7e-10, 0 folds
+      end: {'z': [-18.66948, 34.25564, -22.03304], 'res': 0.0}
+   1/J from 2 eps to eps                         s = 1: 14 points, p 0.0000 -> 1.0015, T 34.256 -> 32.595, max res 4e-10, 0 folds
+   eps from 0.05 to 0.01, thesis model           eps = 0.01: 6 points, p -2.9957 -> -4.6452, T 32.598 -> 33.074, max res 2e-10, 0 folds
+      end: {'z': [-16.5718, 33.06931, -21.54467], 'res': 0.0, 'delta_numpy': 0.70715, 'a_mod_pi': 0.44648, 'sigma_min': 0.00862, 'pulses': 1}
+1-pulse B
+   (m, lambda) from (1, 0.3) to (1.7, 0.2)       t = 1: 82 points, p 0.0000 -> 1.0057, T 19.972 -> 34.323, max res 8e-10, 0 folds
+      end: {'z': [-16.15126, 34.22717, -21.32802], 'res': 0.0}
+   1/J from 2 eps to eps                         s = 1: 15 points, p 0.0000 -> 1.0902, T 34.227 -> 32.430, max res 5e-10, 0 folds
+   eps from 0.05 to 0.01, thesis model           eps = 0.01: 7 points, p -2.9957 -> -5.0610, T 32.573 -> 33.111, max res 1e-09, 0 folds
+      end: {'z': [-13.54295, 33.06411, -21.41789], 'res': 0.0, 'delta_numpy': 3.736, 'a_mod_pi': 0.57326, 'sigma_min': 0.0077, 'pulses': 1}

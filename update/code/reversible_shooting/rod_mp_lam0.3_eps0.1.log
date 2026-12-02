@@ -1,0 +1,21 @@
+lambda 0.3 eps0 0.1 candidates 12
+branch: 2-pulse, T(eps0)=20.416, tracked to eps=1.00e-04 (T=19.26), g from 1.96e-02 to 1.93e-05, sign changes 0
+branch: 4-pulse, T(eps0)=29.415, tracked to eps=1.00e-04 (T=44.82), g from 1.41e-02 to -4.10e-05, sign changes 1
+   ZERO: eps=0.0169265 T=32.5502 a=-1.6489 res=6.6e-13  3-pulse homoclinic orbit of the straight rod
+branch: 6-pulse, T(eps0)=40.179, tracked to eps=1.00e-04 (T=68.99), g from -9.95e-04 to -1.85e-05, sign changes 2
+   ZERO: eps=0.0941141 T=40.2369 a=-0.1155 res=3.9e-13  5-pulse homoclinic orbit of the straight rod
+   ZERO: eps=0.000251501 T=64.6317 a=-25.6178 res=7.3e-10  5-pulse homoclinic orbit of the straight rod
+branch: 8-pulse, T(eps0)=50.713, tracked to eps=1.00e-04 (T=92.83), g from 1.20e-02 to -2.61e-05, sign changes 1
+   ZERO: eps=0.00395596 T=70.0789 a=-18.9228 res=1.4e-10  7-pulse homoclinic orbit of the straight rod
+branch: 10-pulse, T(eps0)=59.792, tracked to eps=1.00e-04 (T=104.75), g from 1.85e-02 to 4.20e-05, sign changes 2
+   ZERO: eps=0.00125335 T=95.7552 a=-38.8598 res=2.6e-10  8-pulse homoclinic orbit of the straight rod
+branch: 13-pulse, T(eps0)=76.909, tracked to eps=9.42e-02 (T=88.72), g from 2.11e-02 to 1.85e-02, sign changes 0
+branch: 14-pulse, T(eps0)=85.808, tracked to eps=1.00e-04 (T=158.35), g from 1.63e-02 to -7.43e-06, sign changes 3
+branch: 16-pulse, T(eps0)=96.761, tracked to eps=9.42e-02 (T=108.61), g from -2.78e-03 to -5.43e-06, sign changes 0
+branch: 18-pulse, T(eps0)=107.084, tracked to eps=1.70e-02 (T=136.18), g from 1.05e-02 to -3.59e-03, sign changes 1
+   ZERO: eps=0.0561016 T=117.6038 a=-8.4309 res=7.0e-10  16-pulse homoclinic orbit of the straight rod
+branch: 20-pulse, T(eps0)=116.198, tracked to eps=5.62e-02 (T=131.18), g from 1.79e-02 to 8.50e-03, sign changes 2
+   ZERO: eps=0.0761446 T=113.5917 a=-12.6473 res=1.4e-12  18-pulse homoclinic orbit of the straight rod
+branch: 23-pulse, T(eps0)=131.655, tracked to eps=5.62e-02 (T=141.45), g from 2.24e-02 to 1.14e-02, sign changes 0
+branch: 25-pulse, T(eps0)=140.468, tracked to eps=5.62e-02 (T=153.73), g from 1.82e-02 to -7.85e-03, sign changes 1
+-> /home/djps/homoclinic-orbits/update/code/reversible_shooting/../data/comp2_lam0.3_eps0.1.json

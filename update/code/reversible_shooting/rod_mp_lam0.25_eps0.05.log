@@ -1,0 +1,16 @@
+lambda 0.25 eps0 0.05 candidates 10
+branch: 2-pulse, T(eps0)=19.862, tracked to eps=1.00e-04 (T=19.27), g from 5.17e-03 to 1.02e-05, sign changes 0
+branch: 4-pulse, T(eps0)=31.184, tracked to eps=1.00e-04 (T=45.58), g from 4.56e-03 to 1.02e-05, sign changes 0
+branch: 6-pulse, T(eps0)=45.276, tracked to eps=1.00e-04 (T=83.91), g from 3.32e-03 to 1.03e-05, sign changes 0
+branch: 8-pulse, T(eps0)=56.962, tracked to eps=1.00e-04 (T=110.21), g from -1.73e-03 to -1.03e-05, sign changes 0
+branch: 9-pulse, T(eps0)=69.405, tracked to eps=1.00e-04 (T=146.80), g from -1.41e-04 to -1.03e-05, sign changes 2
+   ZERO: eps=0.0461614 T=70.1173 a=-1.3489 res=5.3e-12  9-pulse homoclinic orbit of the straight rod
+branch: 11-pulse, T(eps0)=81.934, tracked to eps=1.00e-04 (T=173.10), g from -1.99e-03 to -1.03e-05, sign changes 2
+   ZERO: eps=0.0198843 T=92.3022 a=-11.3503 res=4.9e-11  11-pulse homoclinic orbit of the straight rod
+branch: 13-pulse, T(eps0)=93.578, tracked to eps=1.00e-04 (T=208.67), g from -3.54e-03 to -1.03e-05, sign changes 2
+   ZERO: eps=0.010591 T=115.9453 a=-22.7441 res=1.9e-10  13-pulse homoclinic orbit of the straight rod
+branch: 16-pulse, T(eps0)=107.864, tracked to eps=1.00e-04 (T=234.97), g from 4.69e-03 to 1.03e-05, sign changes 2
+branch: 17-pulse, T(eps0)=119.175, tracked to eps=1.00e-04 (T=269.80), g from 5.21e-03 to 1.02e-05, sign changes 2
+branch: 20-pulse, T(eps0)=139.771, tracked to eps=1.36e-04 (T=306.06), g from 5.13e-03 to 1.04e-06, sign changes 2
+   ZERO: eps=0.0291911 T=151.5840 a=-10.7358 res=2.6e-12  20-pulse homoclinic orbit of the straight rod
+-> /home/djps/homoclinic-orbits/update/code/reversible_shooting/../data/comp2_lam0.25_eps0.05.json

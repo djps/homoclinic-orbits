@@ -1,0 +1,20 @@
+1-pulse A  eps=0.05: 18 points, back at w1 = 0.1, max res 6e-10, end T=20.025 (1-pulse at w1=0.115)
+    fold: w1=0.01431  a*=0.02099  a*/eps=0.420
+1-pulse A  eps=0.1: 15 points, back at w1 = 0.1, max res 9e-10, end T=20.655 (1-pulse at w1=0.107)
+    fold: w1=0.02899  a*=0.04476  a*/eps=0.448
+1-pulse A  eps=0.02: 19 points, back at w1 = 0.1, max res 1e-09, end T=19.658 (1-pulse at w1=0.114)
+    fold: w1=0.00570  a*=0.00811  a*/eps=0.405
+7-pulse 0.1 eps continuation failed at 0.1
+5-pulse    eps=0.1: 35 points, step size below ds_min, max res 1e-09, end T=44.099 (5-pulse at w1=0.070)
+    fold: w1=0.06931  a*=0.10708  a*/eps=1.071
+3-pulse    eps=0.1: 61 points, step size below ds_min, max res 1e-09, end T=34.753 (3-pulse at w1=0.048)
+7-pulse    eps=0.05: 41 points, step size below ds_min, max res 9e-10, end T=52.742 (7-pulse at w1=0.062)
+    fold: w1=0.05181  a*=0.07600  a*/eps=1.520
+3-pulse    eps=0.02: 92 points, step size below ds_min, max res 1e-09, end T=40.237 (3-pulse at w1=0.007)
+7-pulse    eps=0.02: 31 points, step size below ds_min, max res 1e-09, end T=56.147 (7-pulse at w1=0.043)
+    fold: w1=0.02939  a*=0.04183  a*/eps=2.091
+5-pulse    eps=0.05: 86 points, step size below ds_min, max res 1e-09, end T=46.520 (5-pulse at w1=0.033)
+    fold: w1=0.03192  a*=0.04682  a*/eps=0.936
+3-pulse    eps=0.05: 126 points, step size below ds_min, max res 1e-09, end T=37.424 (3-pulse at w1=0.020)
+5-pulse    eps=0.02: TIMED OUT after 20 min
+done in 20.0 min
