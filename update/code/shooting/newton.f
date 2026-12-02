@@ -115,8 +115,8 @@ C
 			print*, " "
 			idid = 1
 			print*, "program complete - tolerances reached"
-			write(6,'("  delta tolerance = ", 1e19.12)') dabs(T_residue(n_iterations))
-			write(6,'("  T tolerance     = ", 1e19.12)') dabs(delta_residue(n_iterations))
+			write(6,'("  delta tolerance = ", 1e19.12)') dabs(delta_residue(n_iterations))
+			write(6,'("  T tolerance     = ", 1e19.12)') dabs(T_residue(n_iterations))
 			if (R.eq.1) then
 				write(6,'("  F1(T)           = ", 1e19.12)') y(n_1)
 				write(6,'("  M1(T)           = ", 1e19.12)') y(n_2)
@@ -134,8 +134,8 @@ C
 		print*, " "
 		idid = 2  
 		print*, "program finished - maximum iterations reached:", n_iterations-1
-		write(6,'("  delta tolerance = ", 1e19.12)') dabs(T_residue(n_iterations))
-		write(6,'("  T tolerance     = ", 1e19.12)') dabs(delta_residue(n_iterations))
+		write(6,'("  delta tolerance = ", 1e19.12)') dabs(delta_residue(n_iterations))
+		write(6,'("  T tolerance     = ", 1e19.12)') dabs(T_residue(n_iterations))
 		if (R.eq.1) then
 			write(6,'("  F1(T)           = ", 1e19.12)') y(n_1)
 			write(6,'("  M1(T)           = ", 1e19.12)') y(n_2)
@@ -224,7 +224,7 @@ C
      + xT*( xl*xep*w3*(1.d0+xsigma)*2.d0*(q1*q4+q2*q3) ) -
      + xT*( xl*xep*w2*(q3**2.d0+q4**2.d0-q1**2.d0-q2**2.d0) ) +
      + xT*( xl*xep*x3*(1.d0+xsigma)*2.d0*(q1*qw4+q2*qw3) ) -
-     + xT*( xl*xep*x2*2.*(q3*qw3+q4*qw4-q1*qw1-q2*qw2) ) -
+     + xT*( xl*xep*x2*2.*(q3*qw3+q4*qw4-q1*qw1-q2*qw2) ) +
      + xT*( xl*xep*x3*(1.d0+xsigma)*2.d0*(qw1*q4+qw2*q3) )
 C
 	F(12) = xT*( (1.d0+xrho)*( w4*x3 + x4*w3 ) - (1.d0+xnu)*( w1*x6 + x1*w6 ) ) - 
@@ -236,9 +236,9 @@ C
      + xT*(xl*xep*x3*(1.+xsigma)*2.*(q1*qw3-q2*qw4) )
 C
 	F(13) = xT*( w1*x5 + x1*w5 - (1.d0+xrho)*(w2*x4 + x2*w4) ) +
-     + xT*(xl*xep*2.*(w2*(q1*q3-q2*q4)-x2*(qw1*q3-qw2*q4)) )-     
-     + xT*(xl*xep*2.*x2*(q1*qw3-q2*qw4)) +
-     + xT*(xl*xep*(1.+xgamma)*2.*(w1*(q1*q4+q2*q3)+x1*(qw1*q4+qw2*q3)))+
+     + xT*(xl*xep*2.*(w2*(q1*q3-q2*q4)+x2*(qw1*q3-qw2*q4)) )+
+     + xT*(xl*xep*2.*x2*(q1*qw3-q2*qw4)) -
+     + xT*(xl*xep*(1.+xgamma)*2.*(w1*(q1*q4+q2*q3)+x1*(qw1*q4+qw2*q3)))-
      + xT*(xl*xep*(1.+xgamma)*2.*x1*(q1*qw4+q2*qw3))
 C
 	F(14) = xT*( xnu*( w5*x6 + x5*w6 ) + (w2*(1.d0+xepsilon*xgamma*x3)+x2*xepsilon*xgamma*w3 )/(xm**2.d0) )
@@ -257,24 +257,24 @@ C
      + xT*( xl*xep*v3*(1.d0+xsigma)*2.d0*(q1*q4+q2*q3) ) -
      + xT*( xl*xep*v2*(q3**2.d0+q4**2.d0-q1**2.d0-q2**2.d0) ) +
      + xT*( xl*xep*x3*(1.d0+xsigma)*2.d0*(q1*qv4+q2*qv3) ) -
-     + xT*( xl*xep*x2*2.*(q3*qv3+q4*qv4-q1*qv1-q2*qv2) ) -
+     + xT*( xl*xep*x2*2.*(q3*qv3+q4*qv4-q1*qv1-q2*qv2) ) +
      + xT*( xl*xep*x3*(1.d0+xsigma)*2.d0*(qv1*q4+qv2*q3) )
 C
 	F(22) = xT*( (1.d0+xrho)*(v4*x3+x4*v3)-(1.d0+xnu)*(v1*x6+x1*v6) ) - 
      + xT*(xlambda*2.d0*(qv1*q3 + q1*qv3 - qv2*q4 - q2*qv4)) + 
      + (1.+xrho)*x3*x4-(1.+xnu)*x1*x6-xlambda*2.*(q1*q3-q2*q4) + 
-     + xlambda*xep*x1*(1.+xgamma)*2.*(q3**2.+q4**2.-q1**2.-q2**2.) -
+     + xlambda*xep*x1*(1.+xgamma)*(q3**2.+q4**2.-q1**2.-q2**2.) -
      + xlambda*xep*x3*(1.+xsigma)*2.*(q1*q3-q2*q4) +
-     + xT*(xl*xep*v1*(1.+xgamma)*2.*(q3**2.+q4**2.-q1**2.-q2**2.) ) -
+     + xT*(xl*xep*v1*(1.+xgamma)*(q3**2.+q4**2.-q1**2.-q2**2.) ) -
      + xT*(xl*xep*v3*(1.+xsigma)*2.*(q1*q3-q2*q4) ) +
-     + xT*(xl*xep*x1*(1.+xgamma)*4.*(qv3*q3+qv4*q4-qv1*q1-qv2*q2) ) -
+     + xT*(xl*xep*x1*(1.+xgamma)*2.*(qv3*q3+qv4*q4-qv1*q1-qv2*q2) ) -
      + xT*(xl*xep*x3*(1.+xsigma)*2.*(qv1*q3-qv2*q4) ) -
      + xT*(xl*xep*x3*(1.+xsigma)*2.*(q1*qv3-q2*qv4) )
 C
 	F(23) = xT*( v1*x5 + x1*v5 - (1.d0+xrho)*( v2*x4 + x2*v4 ) ) + 
-     + xT*(xl*xep*2.*(v2*(q1*q3-q2*q4)-x2*(qv1*q3-qv2*q4))) -     
-     + xT*(xl*xep*2.*x2*(q1*qv3-q2*qv4)) +
-     + xT*(xl*xep*(1.+xgamma)*2.*(v1*(q1*q4+q2*q3)+x1*(qv1*q4+qv2*q3)))+
+     + xT*(xl*xep*2.*(v2*(q1*q3-q2*q4)+x2*(qv1*q3-qv2*q4))) +
+     + xT*(xl*xep*2.*x2*(q1*qv3-q2*qv4)) -
+     + xT*(xl*xep*(1.+xgamma)*2.*(v1*(q1*q4+q2*q3)+x1*(qv1*q4+qv2*q3)))-
      + xT*(xl*xep*(1.+xgamma)*2.*x1*(q1*qv4+q2*qv3))+
      + x1*x5 - (1.d0+xrho)*x2*x4 +
      + xl*xep*2.*x2*(q1*q3 - q2*q4) -

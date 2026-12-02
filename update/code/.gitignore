@@ -4,3 +4,11 @@ __pycache__/
 # Fortran build products of shooting/
 shooting/*.o
 shooting/run
+continuation/homcont/build/
+continuation/homcont/*.o
+continuation/homcont/*.exe
+continuation/homcont/fort.*
+continuation/homcont/[bsd].rod*
+continuation/homcont/rod.dat
+continuation/homcont/seed.par
+continuation/homcont/run_rod.auto

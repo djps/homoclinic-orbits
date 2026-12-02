@@ -1,0 +1,46 @@
+--- homcont.f90.orig
++++ homcont.f90
+@@ -2274,6 +2274,14 @@
+          NDM,CPREV(1,1,IS,ITRANS),NDM,0.d0,DUM2,MCOND)
+ 
+     ! D = DUM1^-1 * DUM2
++    ! Patch (rod HomCont check): with a degenerate centre (zero and imaginary eigenvalues) the Schur
++    ! basis can rotate between calls and DUM1 becomes singular.  Then use the new basis BOUND as it is
++    ! (it spans the same subspace) and restart the Beyn normalisation from it.
++    IF (ABS(DETM(MCOND,DUM1)) < 1d-8*MAX(1d0,ABS(DETM(MCOND,DUM2)))) THEN
++       IF(CSAVE) CPREV(1:NDM,1:MCOND,IS,ITRANS)=BOUND(1:NDM,1:MCOND)
++       DEALLOCATE(D,DUM1,DUM2)
++       RETURN
++    ENDIF
+     CALL GEL(MCOND,DUM1,MCOND,D,DUM2,DET)
+ 
+     ! BOUND = BOUND * D
+@@ -2286,6 +2294,28 @@
+        CPREV(1:NDM,1:MCOND,IS,ITRANS)=BOUND(1:NDM,1:MCOND)
+     ENDIF
+ 
++  CONTAINS
++    DOUBLE PRECISION FUNCTION DETM(N, A)
++      ! determinant by Gaussian elimination with partial pivoting
++      INTEGER N, I, J, P
++      DOUBLE PRECISION A(N,N), W(N,N), R(N)
++      W = A
++      DETM = 1d0
++      DO J = 1, N
++         P = J - 1 + MAXLOC(ABS(W(J:N,J)), 1)
++         IF (W(P,J) == 0d0) THEN
++            DETM = 0d0
++            RETURN
++         ENDIF
++         IF (P /= J) THEN
++            R = W(J,:); W(J,:) = W(P,:); W(P,:) = R; DETM = -DETM
++         ENDIF
++         DETM = DETM*W(J,J)
++         DO I = J+1, N
++            W(I,J:N) = W(I,J:N) - W(I,J)/W(J,J)*W(J,J:N)
++         ENDDO
++      ENDDO
++    END FUNCTION DETM
+   END SUBROUTINE PRJCTN
+ 
+ !-----------------------------------------------------------------------

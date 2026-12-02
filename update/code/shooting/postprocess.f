@@ -72,10 +72,10 @@ C
 	D1_11 = D11/xxnorm
 	D1_12 = D12/xxnorm
 	if ( D1_12.gt.0.d0 ) then
-		rot = ( dacos(D1_11) - (1.d0 + xnu)*T )/(2.d0*pi)
+		rot = ( dacos(D1_11) - (1.d0 + xnu)*xT )/(2.d0*pi)
 		nsign = +1
 	else
-		rot = ( 2.d0*pi - dacos(D1_11) - (1.d0 + xnu)*T )/(2.d0*pi)
+		rot = ( 2.d0*pi - dacos(D1_11) - (1.d0 + xnu)*xT )/(2.d0*pi)
 		nsign = -1
 	end if
 	xR = rot - dint(rot)
@@ -93,8 +93,9 @@ C
 	write(6,'(" D     = ", 1e19.12)') xD
 	print*, " "
 C
-	open(unit=2,file='/home/dave/auto/97/code/Magnetic/parameters.dat')
-	write(2,'(8e20.12)') xnu,xrho,xm,xlambda,xT,xdelta,xD,xR
+	open(unit=2,file='parameters.dat')
+C     order read by continuation/mag.f (STPNT): PAR(1:8)
+	write(2,'(8e20.12)') xnu,xrho,xm,xlambda,xepsilon,xT,xD,xR
 	write(2,*) " "
 	write(2,'("  xnu      = ", 1e19.12)') xnu
 	write(2,'("  xrho     = ", 1e19.12)') xrho
@@ -104,8 +105,8 @@ C
 	write(2,'("  xepsilon = ", 1e19.12)') xepsilon
 	write(2,'("  xlambda  = ", 1e19.12)') xlambda
 	write(2,'("  xT       = ", 1e19.12)') xT
-	write(2,'("  xR       = ", 1e19.12)') xD
-	write(2,'("  xD       = ", 1e19.12)') xR
+	write(2,'("  xR       = ", 1e19.12)') xR
+	write(2,'("  xD       = ", 1e19.12)') xD
 	write(2,'("  epsilon  = ", 1e19.12)') epsilon
 	write(2,'("  delta    = ", 1e19.12)') xdelta 
 	close(2)
@@ -142,7 +143,7 @@ C
      + xlambda*xepsilon*F2*(Q3**2.d0+Q4**2.d0-Q1**2.d0-Q2**2.d0)
 C
 	F(2)  = (1.d0+xrho)*F3*XM1 - (1.d0+xnu)*F1*XM3 - xlambda*2.*(Q1*Q3 - Q2*Q4)+
-     + xlambda*xepsilon*F1*(1.+xgamma)*2.*(Q3**2.+Q4**2.-Q1**2.-Q2**2.)-
+     + xlambda*xepsilon*F1*(1.+xgamma)*(Q3**2.+Q4**2.-Q1**2.-Q2**2.)-
      + xlambda*xepsilon*F3*(1.d0+xsigma)*2.d0*(Q1*Q3-Q2*Q4)
 C
 	F(3)  = F1*XM2 - (1.d0+xrho)*F2*XM1 +
@@ -179,6 +180,18 @@ C
 C
 C
 C
+      FUNCTION E3VEC(y)
+C     field direction in the body frame from the Euler parameters (as in mag.f)
+      IMPLICIT DOUBLE PRECISION (A-H,O-Z)
+      DIMENSION y(*), E3VEC(3)
+	E3VEC(1) = 2.d0*(y(7)*y(9) - y(8)*y(10))
+	E3VEC(2) = 2.d0*(y(7)*y(10) + y(8)*y(9))
+	E3VEC(3) = y(9)**2 + y(10)**2 - y(7)**2 - y(8)**2
+      RETURN
+      END
+C
+C
+C
       SUBROUTINE SOLOUT_P(NR,XOLD,X,Y,N,CON,ICOMP,ND,RPAR,IPAR,IRTRN)      
 C     ---------- ------      
 C      
@@ -187,12 +200,17 @@ C
       COMMON /PAR/xnu,xrho,xm,xgamma,xsigma,xepsilon,xlambda,xT,xdelta
       COMMON /CONST/epsilon,tolx,tolf,pi,nmax,NNR,NR0
       PARAMETER(np=13, xplot=5d-4, lrpar=1, lipar=1)
+      INTERFACE
+        FUNCTION E3VEC(y)
+          DOUBLE PRECISION y(*), E3VEC(3)
+        END FUNCTION
+      END INTERFACE
       DIMENSION y(n),z(np),con(8*nd),icomp(nd),w(np)
       DIMENSION rpar(lrpar), ipar(lipar)
 C
 	if (nr.eq.1) then
-		open(unit=2,file='/home/dave/auto/97/code/Magnetic/mag.dat')
-		write(2,100) x, (y(i),i=1,n)
+		open(unit=3,file='mag.dat')
+		write(3,100) x, (y(i),i=1,6), e3vec(y), (y(i),i=7,n)
 		xout=x+xplot
 	else
 10		continue
@@ -200,14 +218,13 @@ C
 			do i=1,n
 				z(i) = contd8(i,xout,con,icomp,nd)
 			end do
-			open(unit=2,file='/home/dave/auto/97/code/Magnetic/mag.dat')
-			write(2,100) xout, (z(i),i=1,n)
+			write(3,100) xout, (z(i),i=1,6), e3vec(z), (z(i),i=7,n)
 			xout = xout+xplot
 			goto 10
 		end if
 	end if
 C
-100	format(14e20.10)
+100	format(17e20.10)
 C
       RETURN
       END      
