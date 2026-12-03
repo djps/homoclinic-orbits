@@ -28,3 +28,19 @@ The original at the repository root is unchanged. Changes in this copy:
 `|G| < 1e-12`. The independent Python shooting (`../reversible_shooting`, `Rod.thesis`) gives `lambda* = 0.0516759`.
 
     make && ./run example_three_conditions.nml
+
+## Inputs from the thesis and the continuation
+
+| file | source | result with this code |
+|---|---|---|
+| `thesis_primary.nml` | Table 6.6 primary, `T = 45.67` (thesis `delta` not recorded) | `delta = 4.91683`, `T = 47.5622` |
+| `thesis_bimodal.nml` | Table 6.6 bimodal (R2): `delta = 2.653258` (or 2.527768), `T = 73.78479` | `T = 80.2021` (82.2475 from the other `delta`) |
+| `thesis_trimodal.nml` | Table 6.6 trimodal: `delta = 4.847755` (or 0.01053711), `T = 102.0591` | `T = 89.9998` (R1 and R2, either `delta`) |
+| `continuation_point.nml` | AUTO continuation point, `eps = 0.0820154` | `lambda* = 0.0565473`, `T = 122.3225` (three conditions) |
+
+All thesis files use the Table 6.6 parameters: `nu = 1/3`, `m = 1.7`, `eps = 1e-4`, `lambda = 0.2`, start amplitude
+`1e-5`. The thesis `(delta, T)` values are used as initial guesses. They are not solutions of this code: the first
+Newton step is large, and the converged `T` differs by +1.9, +6.4/+8.5 and -12.1. The original legacy code gives the
+same values (47.5621782824 for the primary). The long orbits stop at Newton steps of about 1e-7 rather than 1e-12,
+which is the precision limit of plain shooting for orbits this long. All are near-homoclinic: the third condition is
+about 1e-4, roughly 1.4 eps.

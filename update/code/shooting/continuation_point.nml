@@ -1,0 +1,15 @@
+! Point of the AUTO continuation (../continuation, c.mag.1): eps = 0.0820154, AUTO lambda* = 0.0565473, T = 122.334.
+! Three-condition shooting from this file converges to lambda* = 0.0565472659, delta = 0.420975968, T = 122.322452
+! (Python shooting: 0.0565473, T = 122.325).  The values below are the converged ones.
+&params
+  ! rod and perturbation (thesis scaling): nu = B/C - 1, xm = m, xlambda = lambda, xepsilon = eps
+  xnu = 0.3333333333333333, xrho = 0.0, xm = 1.7, xgamma = 0.0, xsigma = 0.0,
+  xepsilon = 0.0820154, xlambda = 0.0565472659,
+  ! initial guess: departure phase delta and Fortran arclength T (= m x the body-variable T)
+  xdelta = 0.420975968, xT = 122.322452281,
+  ! start amplitude on the unstable direction, tolerances, Newton iterations
+  epsilon = 1.0e-5, tolx = 1.0e-12, tolf = 1.0e-12, nmax = 20,
+  ! reversor (1: F1 = M1 = 0, 2: F2 = M2 = 0); ncond = 2 (legacy) or 3 (with e3 and a free parameter)
+  ! ifree = 1 (lambda) or 2 (epsilon) is the extra unknown when ncond = 3
+  R = 1, ncond = 3, ifree = 1
+/

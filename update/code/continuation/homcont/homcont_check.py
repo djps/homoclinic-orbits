@@ -19,10 +19,11 @@ import numpy as np
 from scipy.optimize import root
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(HERE, "..", "..", "reversible_shooting"))
+CODE = os.environ.get("HOMCONT_CODE", os.path.join(HERE, "..", ".."))   # update/code (set when run from a copy)
+sys.path.insert(0, os.path.join(CODE, "reversible_shooting"))
 import reversible_shooting as R
 
-CURVES = json.load(open(os.path.join(HERE, "..", "..", "data", "rod_curves.json")))
+CURVES = json.load(open(os.path.join(CODE, "data", "rod_curves.json")))
 AUTO_DIR = os.environ.get("AUTO_DIR", os.path.expanduser("~/auto-07p"))
 
 
