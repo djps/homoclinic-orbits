@@ -1,0 +1,60 @@
+name: update-code
+on:
+  push:
+    paths: ["update/code/**", ".github/workflows/update-code.yml"]
+  pull_request:
+    paths: ["update/code/**", ".github/workflows/update-code.yml"]
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: update/code/reversible_shooting
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q
+
+  fortran:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y gfortran liblapack-dev libblas-dev
+      - run: make -C update/code/shooting
+      - run: test -x update/code/shooting/run
+
+  auto:
+    # AUTO-07p built from source (the Ubuntu auto-07p package is 0.9.2: its objects need -fno-lto, its Python
+    # front end fails with current numpy, and it has no sources/modules for the patched HomCont).
+    runs-on: ubuntu-latest
+    env:
+      AUTO_COMMIT: 44cc1c42a888179bdbd608a40613caee9cbc4675   # the version used locally
+      AUTO_DIR: ${{ github.workspace }}/auto-07p
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y gfortran liblapack-dev libblas-dev
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r update/code/reversible_shooting/requirements.txt
+      - name: cache AUTO-07p build
+        id: cache-auto
+        uses: actions/cache@v4
+        with:
+          path: auto-07p
+          key: auto-07p-${{ env.AUTO_COMMIT }}-${{ runner.os }}-gfortran
+      - name: build AUTO-07p
+        if: steps.cache-auto.outputs.cache-hit != 'true'
+        run: |
+          git clone https://github.com/auto-07p/auto-07p.git
+          cd auto-07p
+          git checkout "$AUTO_COMMIT"
+          ./configure --enable-plaut=no --enable-plaut04=no
+          make            # serial: a parallel make races on the Fortran module files
+      - run: test -x "$AUTO_DIR/bin/auto" && test -f "$AUTO_DIR/src/homcont.f90"
+      - name: AUTO checks (mag.f continuation, enoc, extensibility, HomCont)
+        run: bash update/code/continuation/ci_check.sh
