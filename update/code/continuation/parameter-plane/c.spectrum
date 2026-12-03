@@ -1,0 +1,8 @@
+e = 'spectrum'
+NDIM = 1, IPS = 0, ILP = 1, ISP = 1, ISW = 1, IPLT = 0, IID = 2
+ICP = [1, 9, 10, 11, 12, 13]
+NMX = 400, NPR = 1000, ITMX = 8, ITNW = 7, NWTN = 3, JAC = 0
+EPSL = 1e-9, EPSU = 1e-9, EPSS = 1e-6
+DS = 0.01, DSMIN = 1e-8, DSMAX = 0.02, IADS = 1
+RL0 = 1.0, RL1 = 4.0, A0 = 0.0, A1 = 1e6
+UZR = {11: 0.0}

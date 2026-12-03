@@ -1,0 +1,23 @@
+# Curves in (lambda, m) on which the spectrum of the monodromy matrix changes type (see spectrum.f90).
+# 1. scan m at lambda = 0.05 (PAR(8) = 0) and mark the zeros of disc(q) = PAR(11) as UZ points;
+# 2. from each, continue disc(q) = 0 in (lambda, m) in both directions (PAR(8) = 3).
+import os
+scan = run('spectrum', c='spectrum')
+save(scan, 'scan')
+curves = []
+for i, uz in enumerate(scan('UZ')):
+    for ds in (0.005, -0.005):
+        r = run(uz, c='spectrum', ICP=[2, 9, 10, 11, 12, 13], PAR={8: 3}, UZR={}, ISP=0, ILP=0, MXBF=0, DS=ds, DSMAX=0.01,
+                RL0=0.0, RL1=0.6, NMX=600)
+        curves.append(r)
+c = curves[0]
+for r in curves[1:]:
+    c = c + r
+save(c, 'curves')
+with open('spectrum_curves.dat', 'w') as f:
+    f.write('# branch  lambda  m  q(2)  q(-2)  disc  elliptic_pairs  max|mu|\n')
+    for k, br in enumerate(c):
+        for j in range(len(br)):
+            p = br[j]
+            f.write('%d %.10g %.10g %.6g %.6g %.6g %d %.6g\n' % (k, p['PAR(2)'], p['U(1)'], p['PAR(9)'],
+                    p['PAR(10)'], p['PAR(11)'], round(p['PAR(12)']), p['PAR(13)']))
