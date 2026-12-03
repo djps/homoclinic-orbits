@@ -7,6 +7,9 @@
 *.o
 *.obj
 
+# local list
+update/code/todo.md
+
 # Precompiled Headers
 *.gch
 *.pch
