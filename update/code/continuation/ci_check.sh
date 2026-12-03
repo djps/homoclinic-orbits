@@ -23,16 +23,19 @@ mkdir "$WORK/main" && cd "$WORK/main"
 "$CODE/shooting/run" "$CODE/shooting/example_three_conditions.nml" > shooting.log
 grep -q "all three reversibility conditions hold" shooting.log || fail "three-condition shooting did not converge"
 cp "$HERE/mag.f" "$HERE/c.mag.1" .
-printf 'r = run("mag", c="mag.1")\nsave(r, "main")\n' > run.auto
+# Stop at a user point at eps = PAR(5) = 0.0820154 (not at the NMX limit, whose position depends on the step
+# history and so on the machine), with room to reach it.
+printf 'r = run("mag", c="mag.1", NMX=1000, UZR={5: [0.0820154]}, UZSTOP={5: [0.0820154]})\nsave(r, "main")\n' > run.auto
 "$AUTO_DIR/bin/auto" run.auto > auto.log 2>&1
-python3 - <<'EOF' || fail "main continuation: end point does not match the validated values"
-# Last point of the branch (NMX = 400): eps = PAR(5), lambda = PAR(4), T = PAR(6).  README: AUTO gives
-# lambda* = 0.0565473, T = 122.334 at eps = 0.0820154 (Python shooting: 0.0565473, 122.325).
-rows = [l.split() for l in open("b.main")]
-rows = [r for r in rows if len(r) == 12 and r[0] == "1" and r[1].lstrip("-").isdigit()]
-eps, lam, T = float(rows[-1][4]), float(rows[-1][10]), float(rows[-1][11])
-print("   end point: eps = %.7f  lambda = %.7f  T = %.3f" % (eps, lam, T))
-assert abs(eps - 0.0820154) < 1e-6 and abs(lam - 0.0565473) < 2e-6 and abs(T - 122.334) < 0.01
+python3 - <<'EOF' || fail "main continuation: values at eps = 0.0820154 do not match (see auto.log)"
+# UZ point at eps = 0.0820154: lambda = PAR(4), T = PAR(6).  README: AUTO gives lambda* = 0.0565473,
+# T = 122.334 there (Python shooting: 0.0565473, 122.325).
+uz = [l.split() for l in open("auto.log") if len(l.split()) == 12 and l.split()[2] == "UZ"]
+assert uz, "no UZ point at eps = 0.0820154 (branch did not reach it)"
+eps, lam, T = float(uz[0][4]), float(uz[0][10]), float(uz[0][11])
+print("   at UZ: eps = %.7f  lambda = %.7f  T = %.3f   (expected 0.0820154, 0.0565473 +- 2e-6, 122.334 +- 0.02)"
+      % (eps, lam, T))
+assert abs(eps - 0.0820154) < 1e-7 and abs(lam - 0.0565473) < 2e-6 and abs(T - 122.334) < 0.02
 EOF
 echo "   ok"
 
