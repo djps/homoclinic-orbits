@@ -9,6 +9,7 @@
 
 # local list
 update/code/todo.md
+tex/
 
 # Precompiled Headers
 *.gch
