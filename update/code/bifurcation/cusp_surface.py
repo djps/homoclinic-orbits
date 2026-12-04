@@ -284,14 +284,14 @@ def surface_pair(eps=0.0, name="cusp-3d-pair"):
     h = surface(ax=a1, title="(a)", eps=eps)
     surface(azim=-58 + 90, wall="low", ax=a2, title="(b) rotated by 90°", eps=eps)
     if eps != 0.0:
-        fig.suptitle(r"extensible rod, $\epsilon=%g$ (thesis perturbation $1/J=1/K_a=\epsilon$), $\nu=1/3$" % eps,
+        fig.suptitle(r"extensible rod, $\epsilon=%g$ (perturbation $1/J=1/K_a=\epsilon$), $\nu=1/3$" % eps,
                      fontsize=14, y=0.995)
         fig.subplots_adjust(left=0.0, right=1.0, top=0.92, bottom=0.17, wspace=0.0)
     else:
         fig.subplots_adjust(left=0.0, right=1.0, top=0.97, bottom=0.15, wspace=0.0)
     fig.legend(handles=h, loc="lower center", ncol=3, fontsize=11.5, framealpha=0.95)
-    for ext in ("png", "pdf"):
-        fig.savefig(os.path.join(IMG, name + "." + ext), dpi=200)
+    for ext in ("png", "pdf"):                       # cropped, so the pair spans the text width
+        fig.savefig(os.path.join(IMG, name + "." + ext), dpi=200, bbox_inches="tight", pad_inches=0.03)
     plt.close(fig)
 
 

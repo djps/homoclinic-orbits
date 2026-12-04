@@ -35,8 +35,6 @@ for k, (o, c) in enumerate(zip(D, COL)):
     for p in (ax.xaxis, ax.yaxis, ax.zaxis):
         p.pane.fill = False
         p.pane.set_edgecolor("none")
-    zl = z.max()                                         # floor of the box, as in the thesis
-    ax.plot([0, zl, zl, 0, 0], [-R, -R, R, R, -R], [-R]*5, color="0.35", lw=0.7)
     ax.grid(False)
     ax.set_title("(%s) %s, $T = %.2f$" % ("abcd"[k], o["name"].replace("helix, ", "").replace(" (eps = 0.05)", ""), o["T"]),
                  fontsize=10.5, y=0.92)

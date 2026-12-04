@@ -73,8 +73,6 @@ def main():
         for p in (ax.xaxis, ax.yaxis, ax.zaxis):
             p.pane.fill = False
             p.pane.set_edgecolor("none")
-        zl = z.max()
-        ax.plot([0, zl, zl, 0, 0], [-Rr, -Rr, Rr, Rr, -Rr], [-Rr]*5, color="0.35", lw=0.7)
         ax.grid(False)
         ax.set_title("(%s) %d-pulse, $T = %.2f$" % ("abcd"[k], o["pulses"], o["T"]), fontsize=10.5, y=0.92)
     fig.suptitle(r"Reversible homoclinic orbits to a small helix: $(m,\bar\lambda)=(1.7,1/5)$, $\nu=1/3$, "

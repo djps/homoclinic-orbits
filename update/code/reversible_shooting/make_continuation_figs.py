@@ -34,24 +34,32 @@ def tidy(ax):
 def rod_curves():
     C = json.load(open(os.path.join(DATA, "rod_curves.json")))
     pulses = sorted({c["pulses"] for c in C})
-    col = {p: PAL[i % len(PAL)] for i, p in enumerate(pulses)}
+    # one viridis level per pulse number N = Nmin..Nmax, shared by all four panels
+    nmin, nmax = pulses[0], pulses[-1]
+    cmap = plt.get_cmap("viridis", nmax - nmin + 1)
+    norm = matplotlib.colors.BoundaryNorm(np.arange(nmin - 0.5, nmax + 1.5), cmap.N)
+    col = lambda p: cmap(norm(p))
     fig, ax = plt.subplots(2, 2, figsize=(12, 8.4))
-    seen = set()
     for c in C:
         X = np.array(c["x"])
-        lab = "%d-pulse" % c["pulses"] if c["pulses"] not in seen else None
-        seen.add(c["pulses"])
-        ax[0, 0].plot(X[:, 3], X[:, 2], color=col[c["pulses"]], lw=1.3, label=lab)
-        ax[0, 0].plot(c["start"][3], c["start"][2], "o", color=col[c["pulses"]], ms=3.5)
+        ax[0, 0].plot(X[:, 3], X[:, 2], color=col(c["pulses"]), lw=1.3)
+        # hollow: zeros whose continuation failed at the first step (no curve through them)
+        mfc = "none" if len(X) <= 3 else col(c["pulses"])
+        ax[0, 0].plot(c["start"][3], c["start"][2], "o", color=col(c["pulses"]), mfc=mfc, ms=3.5)
         for z in c.get("also_from", []):
-            ax[0, 0].plot(z[3], z[2], "o", color=col[c["pulses"]], ms=3.5)
+            ax[0, 0].plot(z[3], z[2], "o", color=col(c["pulses"]), ms=3.5)
         for l0 in c["lambda0"]:
-            ax[0, 0].plot(l0["lambda0"], 3e-4, "x", color=col[c["pulses"]], ms=6)
+            ax[0, 0].plot(l0["lambda0"], 3e-4, "x", color=col(c["pulses"]), ms=6)
         for f in c["folds"]:
-            ax[0, 0].plot(f[3], f[2], "s", mfc="none", color=col[c["pulses"]], ms=6)
-        ax[0, 1].plot(np.log(1/X[:, 2]), X[:, 0], color=col[c["pulses"]], lw=1.3)
+            ax[0, 0].plot(f[3], f[2], "s", mfc="none", color=col(c["pulses"]), ms=6)
+        ax[0, 1].plot(np.log(1/X[:, 2]), X[:, 0], color=col(c["pulses"]), lw=1.3)
     ax[0, 0].set(yscale="log", xlabel=r"$\bar\lambda$", ylabel=r"$\varepsilon$")
-    ax[0, 0].legend(frameon=False, fontsize=7, ncol=3)
+    for a in ax[0]:
+        cb = fig.colorbar(matplotlib.cm.ScalarMappable(norm=norm, cmap=cmap), ax=a, pad=0.02, aspect=30)
+        cb.set_ticks(range(nmin, nmax + 1))
+        cb.minorticks_off()
+        cb.set_label(r"pulse number $N$")
+        cb.ax.tick_params(labelsize=6.5)
     ax[0, 0].set_title(r"(a) $N$-pulse homoclinic orbits of the straight rod, $m=1$ (x: $\lambda_0$, squares: folds)",
                        fontsize=9.5, loc="left")
     ax[0, 1].set(xlabel=r"$\log(1/\varepsilon)$", ylabel=r"$T$ (half orbit)")
@@ -59,11 +67,17 @@ def rod_curves():
     for f in sorted(glob.glob(os.path.join(DATA, "cascade_lam*_n*.json"))):
         D = json.load(open(f))
         br = np.array(D["br"])
-        ax[1, 0].plot(br[:, 0], abs(br[:, 3]), color=PAL[0], lw=1.2,
+        ax[1, 0].plot(br[:, 0], abs(br[:, 3]), color="k", lw=1.2,
                       label=r"$\bar\lambda=%g$, branch %d" % (D["lam"], D["n"]))
         Z = sorted([z for z in D["zeros"] if z[3] < 1e-9], key=lambda z: -z[2])
         for z in Z:
-            ax[1, 0].axvline(z[2], color="0.6", lw=0.6, ls=":")
+            ax[1, 0].axvline(z[2], color=col(z[4]), lw=1.0, ls=":")
+            # the same zeros in (a) and (b): diamonds, black edge
+            kw = dict(marker="D", ms=6, mfc=col(z[4]), mec="k", mew=0.8, ls="none", zorder=5)
+            ax[0, 0].plot(D["lam"], z[2], **kw)
+            ax[0, 1].plot(np.log(1/z[2]), z[0], **kw)
+            ax[1, 0].text(z[2], 0.02, r"$N=%d$" % z[4], color=col(z[4]), rotation=90, fontsize=8,
+                          ha="right", va="bottom", transform=ax[1, 0].get_xaxis_transform())
         # successive zeros with the same pulse number below the first
         by = {}
         for z in Z:
@@ -71,12 +85,15 @@ def rod_curves():
         for k, (p, es) in enumerate(sorted(by.items())):
             if len(es) >= 2:
                 le = np.log10(es)
-                ax[1, 1].plot(range(1, len(es) + 1), le, "o-", color=PAL[k + 1], lw=1.2,
+                ax[1, 1].plot(range(1, len(es) + 1), le, "o-", color=col(p), lw=1.2,
                               label=r"%d-pulse zeros, $\Delta\log_{10}\varepsilon$ = %s"
                                     % (p, ", ".join("%.2f" % d for d in -np.diff(le))))
+    for a in ax[0]:
+        a.plot([], [], marker="D", ms=6, mfc="0.7", mec="k", mew=0.8, ls="none", label="zeros of (c)")
+        a.legend(frameon=False, fontsize=8, loc="lower right")
     ax[1, 0].set(xscale="log", yscale="log", xlabel=r"$\varepsilon$", ylabel=r"$|g|$ (third condition)")
     ax[1, 0].legend(frameon=False, fontsize=8)
-    ax[1, 0].set_title("(c) splitting along one branch; dotted: zeros", fontsize=9.5, loc="left")
+    ax[1, 0].set_title(r"(c) splitting along one branch; dotted: zeros, coloured by $N$", fontsize=9.5, loc="left")
     ax[1, 1].set(xlabel=r"$k$", ylabel=r"$\log_{10}\varepsilon_k$")
     ax[1, 1].legend(frameon=False, fontsize=8)
     ax[1, 1].set_title("(d) cascade: successive zeros on that branch", fontsize=9.5, loc="left")

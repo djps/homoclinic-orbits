@@ -95,7 +95,6 @@ z = r[:, 2] - r[0, 2]
 Rr = np.ceil(np.abs(r[:, :2]).max()*2)/2
 ax = fig.add_subplot(2, 2, 4, projection="3d")
 ax.plot(z, r[:, 0], r[:, 1], color="#257de0", lw=1.2)
-ax.plot([0, z.max(), z.max(), 0, 0], [-Rr, -Rr, Rr, Rr, -Rr], [-Rr]*5, color="0.35", lw=0.7)
 ax.set_xlim(0, z.max())
 ax.set_ylim(-Rr, Rr)
 ax.set_zlim(-Rr, Rr)
